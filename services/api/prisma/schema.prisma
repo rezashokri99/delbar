@@ -1,0 +1,226 @@
+// Delbar — data model for auth + the complete onboarding flow.
+// See docs/research/ginger-onboarding-flow.md for the UX spec this maps to.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Region {
+  ir
+  diaspora
+}
+
+enum UserStatus {
+  pending_onboarding // signed up, hasn't finished the wizard
+  pending_review     // wizard finished, awaiting liveness/photo verification review
+  active             // verified, can match/chat
+  suspended
+  banned
+}
+
+enum Gender {
+  male
+  female
+}
+
+enum RelationshipGoal {
+  long_term
+  life_partner
+  casual
+  meeting_people
+  marriage
+  friendship
+  prefer_not_to_say
+}
+
+enum DegreeLevel {
+  high_school
+  bachelor
+  master
+  prefer_not_to_say
+}
+
+enum PromptCategory {
+  heart_to_heart
+  humor
+  about_me
+  date_night
+  self_care
+  lets_talk
+  nostalgia
+  my_world
+  who_i_want
+}
+
+enum PromptVisibility {
+  public
+  matches_only
+}
+
+enum PhotoModerationStatus {
+  pending
+  approved
+  rejected
+}
+
+enum VerificationStatus {
+  pending
+  approved
+  rejected
+}
+
+model User {
+  id          String     @id @default(uuid())
+  phone       String?    @unique
+  telegramId  String?    @unique
+  region      Region
+  status      UserStatus @default(pending_onboarding)
+  pushOptIn   Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  lastLoginAt DateTime?
+
+  profile             Profile?
+  onboardingProgress  OnboardingProgress?
+  verificationAttempts VerificationAttempt[]
+
+  @@map("users")
+}
+
+/// Tracks which onboarding step a user is on and which are done, so a
+/// dropped connection (a named concern for Iran-based users) resumes
+/// exactly where the user left off instead of restarting the wizard.
+model OnboardingProgress {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentStep     String
+  completedSteps  String[]
+  updatedAt       DateTime @updatedAt
+
+  @@map("onboarding_progress")
+}
+
+model Profile {
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  firstName String?
+  lastName  String?
+
+  birthDate DateTime?
+
+  gender        Gender?
+  seekingGender Gender[] @default([])
+
+  // Location: only neighborhood-level granularity is ever shown on the
+  // profile, matching the privacy stance observed in the competitor
+  // research — exact lat/long is used for distance ranking only.
+  city          String?
+  neighborhood  String?
+  latitude      Float?
+  longitude     Float?
+
+  heightCm Int? // always visible on profile, no visibility toggle (matches research)
+
+  relationshipGoal        RelationshipGoal?
+  relationshipGoalNote    String?
+  relationshipGoalVisible Boolean          @default(true)
+
+  partnerValues String[] @default([]) // exactly 3, enforced at the DTO layer
+
+  universityName    String?
+  universityVisible Boolean      @default(true)
+  degreeLevel       DegreeLevel?
+  degreeLevelVisible Boolean     @default(false) // hidden by default, matches research
+
+  workplace        String?
+  workplaceVisible Boolean @default(true)
+  jobTitle         String?
+  jobTitleVisible  Boolean @default(true)
+
+  beliefs Json? // free-form for now; formalize once /onboarding/beliefs content is captured
+
+  interests String[] @default([]) // exactly 5, enforced at the DTO layer
+
+  // Our improvement over the competitor: discreet mode blurs the primary
+  // photo to everyone until a mutual match, for users for whom being
+  // identifiably on a dating app carries real risk.
+  discreetMode Boolean @default(false)
+
+  photos      Photo[]
+  prompts     Prompt[]
+  voicePrompt VoicePrompt?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("profiles")
+}
+
+model Photo {
+  id                String                 @id @default(uuid())
+  profileId         String
+  profile           Profile                @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  url               String
+  position           Int
+  isPrimary         Boolean                @default(false)
+  hasFaceDetected   Boolean                @default(false)
+  moderationStatus  PhotoModerationStatus  @default(pending)
+  createdAt         DateTime               @default(now())
+
+  @@map("photos")
+}
+
+model Prompt {
+  id         String         @id @default(uuid())
+  profileId  String
+  profile    Profile        @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  category   PromptCategory
+  promptText String
+  answerText String
+  position   Int
+  createdAt  DateTime       @default(now())
+
+  @@map("prompts")
+}
+
+/// Our improvement over the competitor: visibility is match_only-capable
+/// rather than forced public, since some users are self-conscious about
+/// being voice-identifiable.
+model VoicePrompt {
+  id              String           @id @default(uuid())
+  profileId       String           @unique
+  profile         Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  promptText      String
+  audioUrl        String
+  durationSeconds Int
+  visibility      PromptVisibility @default(public)
+  createdAt       DateTime         @default(now())
+
+  @@map("voice_prompts")
+}
+
+/// The 3-angle liveness selfie check that gates account activation. Per
+/// the competitor's own stated privacy promise, these images are for
+/// automated comparison only, are never shown on a profile, and should be
+/// deleted on a retention schedule once review completes — the `provider`
+/// field exists so this stays swappable the same way OTP/billing are.
+model VerificationAttempt {
+  id         String              @id @default(uuid())
+  userId     String
+  user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider   String
+  selfieUrls String[]
+  status     VerificationStatus  @default(pending)
+  reviewedAt DateTime?
+  createdAt  DateTime            @default(now())
+
+  @@map("verification_attempts")
+}

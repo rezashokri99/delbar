@@ -1,0 +1,243 @@
+{
+  "common": {
+    "appName": "Delbar",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "back": "Back",
+    "skip": "Skip",
+    "done": "Done",
+    "edit": "Edit",
+    "confirm": "Confirm",
+    "notNow": "Not now",
+    "retry": "Try again",
+    "somethingWentWrong": "Something went wrong. Try again."
+  },
+  "languageToggle": "فارسی",
+  "auth": {
+    "title": "What's your number?",
+    "subtitle": "We only use your phone number to confirm everyone on Delbar is real.",
+    "countryLabel": "Country",
+    "phonePlaceholder": "912 345 6789",
+    "orContinueWith": "or continue with",
+    "continueWithTelegram": "Continue with Telegram",
+    "sendCode": "Send code",
+    "privacyNote": "We never share this with anyone, and it's never shown on your profile.",
+    "otpTitle": "Enter the code",
+    "otpSubtitle": "We sent a 6-digit code to",
+    "changeNumber": "Change number",
+    "resendIn": "Resend code in",
+    "resendNow": "Resend code",
+    "invalidCode": "That code is wrong or expired",
+    "verify": "Verify code"
+  },
+  "interstitial": {
+    "glimpse1Title": "Your profile is a small, real glimpse of you",
+    "glimpse2Title": "It doesn't have to be perfect — we'll guide you step by step",
+    "connectTitle": "When someone wants to get to know you, don't miss it",
+    "nextDetailsTitle": "These next few questions help people connect with you faster",
+    "beliefsIntroTitle": "A few questions about what matters to you",
+    "shareMoreTitle": "Tell us a bit more so your profile actually sounds like you",
+    "photosIntroTitle": "Now let's bring your profile to life with photos and prompts"
+  },
+  "onboarding": {
+    "name": {
+      "title": "What's your name?",
+      "subtitle": "The name people will call you — it's what shows up on your profile.",
+      "firstNameLabel": "First name",
+      "firstNamePlaceholder": "Your first name",
+      "lastNameLabel": "Last name (optional)",
+      "lastNamePlaceholder": "Last name",
+      "whyLink": "Why?",
+      "whyTitle": "Why ask for a last name?",
+      "whyBody": "A last name helps people trust they're talking to a real person, not a made-up profile. It's what keeps Delbar's community genuine."
+    },
+    "birthday": {
+      "title": "When were you born?",
+      "subtitle": "We only show your age on your profile.",
+      "year": "Year",
+      "month": "Month",
+      "day": "Day",
+      "hint": "You can enter your birthday in the Gregorian or Jalali calendar",
+      "calendarToggleJalali": "Jalali",
+      "calendarToggleGregorian": "Gregorian",
+      "confirmTitle": "{{age}} years old",
+      "confirmBody": "Double-check your age before continuing — accurate ages are what keep Delbar real for everyone.",
+      "underageError": "You must be at least 18 to use Delbar"
+    },
+    "notifications": {
+      "title": "Never miss a message or a like",
+      "subtitle": "Turn on notifications so we can tell you the moment something happens.",
+      "pwaTitle": "Add Delbar to your home screen",
+      "pwaBody": "On iPhone, notifications only work once you add Delbar to your home screen from Safari and open it from that icon.",
+      "enable": "Turn on"
+    },
+    "location": {
+      "title": "Where do you want to meet people?",
+      "subtitle": "We use your location to suggest people nearby. Only your neighborhood ever shows on your profile.",
+      "placeholder": "Enter an address or neighborhood",
+      "useCurrentLocation": "Use my current location",
+      "setLocation": "Set location"
+    },
+    "gender": {
+      "title": "Select your gender",
+      "subtitle": "This helps us show your profile correctly and match you with the right people.",
+      "male": "Man",
+      "female": "Woman",
+      "seekingTitle": "Who are you looking to meet?",
+      "seekingMale": "Men",
+      "seekingFemale": "Women",
+      "seekingBoth": "Both"
+    },
+    "height": {
+      "title": "How tall are you?",
+      "unitCm": "cm",
+      "unitFt": "ft",
+      "footerNote": "Always shown on your profile"
+    },
+    "goals": {
+      "title": "What are you looking for?",
+      "long_term": "Long-term relationship",
+      "life_partner": "Life partner",
+      "casual": "Casual dates",
+      "meeting_people": "Meeting new people",
+      "marriage": "Marriage",
+      "friendship": "Just friends",
+      "prefer_not_to_say": "Prefer not to say",
+      "positiveNudge": "Profiles with a clear goal get seen more",
+      "addNoteLink": "Add a note",
+      "notePlaceholder": "I'm looking for something serious, though it usually takes me a few months to open up...",
+      "visibleOnProfile": "Shown on your profile"
+    },
+    "partnerValues": {
+      "title": "What matters most to you in someone?",
+      "subtitle": "Pick the 3 traits that matter most to you.",
+      "counter": "{{count}}/{{total}} selected",
+      "ambition": "Ambition",
+      "confidence": "Confidence",
+      "curiosity": "Curiosity",
+      "generosity": "Generosity",
+      "empathy": "Empathy",
+      "emotional_intelligence": "Emotional intelligence",
+      "humor": "Humor",
+      "humility": "Humility",
+      "gratitude": "Gratitude",
+      "loyalty": "Loyalty",
+      "leadership": "Leadership",
+      "kindness": "Kindness",
+      "playfulness": "Playfulness",
+      "optimism": "Optimism",
+      "open_mindedness": "Open-mindedness",
+      "wit": "Wit"
+    },
+    "education": {
+      "title": "Your education, if you'd like to share",
+      "subtitle": "Not required, but it might be common ground with someone.",
+      "universityLabel": "Where do/did you go to school?",
+      "universityPlaceholder": "In your own words",
+      "degreeLabel": "What's the highest degree you've earned?",
+      "high_school": "High school",
+      "bachelor": "Bachelor's degree",
+      "master": "Master's degree",
+      "prefer_not_to_say": "Prefer not to say",
+      "visibleOnProfile": "Shown on your profile",
+      "hiddenFromProfile": "Hidden from your profile"
+    },
+    "job": {
+      "title": "What's keeping you busy these days?",
+      "subtitle": "Every answer here is optional, but it shows people a bit of your world.",
+      "workplaceLabel": "Where do you work?",
+      "jobTitleLabel": "What's your job title?",
+      "jobTitleHint": "If you're a student, you can just put that.",
+      "placeholder": "In your own words",
+      "visibleOnProfile": "Shown on your profile"
+    },
+    "interests": {
+      "title": "Pick 5 things you actually love",
+      "subtitle": "Add interests to your profile to match better with people who love them too.",
+      "counter": "{{count}}/{{total}} selected",
+      "new_cities": "Exploring new cities",
+      "skiing": "Skiing",
+      "baking": "Baking",
+      "camping": "Camping",
+      "concerts": "Concerts",
+      "yoga": "Yoga",
+      "food": "Foodie adventures",
+      "country_music": "Country music",
+      "rnb": "R&B",
+      "crafts": "Crafts",
+      "dogs": "Dogs",
+      "dancing": "Dancing",
+      "vegetarian": "Vegetarian cooking",
+      "gardening": "Gardening",
+      "festivals": "Festivals",
+      "cats": "Cats",
+      "coffee": "Coffee",
+      "horror": "Horror movies",
+      "art": "Art",
+      "hiking": "Hiking & nature",
+      "museums": "Museums & galleries",
+      "tennis": "Tennis",
+      "writing": "Writing",
+      "photography": "Photography"
+    },
+    "photos": {
+      "title": "Add 6 photos that show who you are",
+      "tipsToggle": "Show tips",
+      "tipTitle": "Add one clear photo of your face",
+      "tipBody": "Your photo needs good lighting and just you in frame. It's how we confirm your age and why your matches trust your profile.",
+      "gotIt": "Got it",
+      "noFaceError": "No face was detected in this photo, so it can't be used as your primary photo.",
+      "chooseFromLibrary": "Choose from library",
+      "takePhoto": "Take a photo",
+      "uploading": "Uploading..."
+    },
+    "prompts": {
+      "title": "Pick prompts to tell your story",
+      "subtitle": "Answer up to 3 of these in your own words.",
+      "pickPrompt": "Choose a prompt",
+      "answerPlaceholder": "Write your answer...",
+      "categories": {
+        "heart_to_heart": "Heart to heart",
+        "humor": "Humor",
+        "about_me": "About me",
+        "date_night": "Date night",
+        "self_care": "Self-care",
+        "lets_talk": "Let's talk",
+        "nostalgia": "Nostalgia",
+        "my_world": "My world",
+        "who_i_want": "Who I want",
+        "voice": "With voice"
+      }
+    },
+    "voicePrompt": {
+      "title": "Bring your profile to life with your voice",
+      "recordHint": "Tap to start recording",
+      "maxDuration": "0:30",
+      "rerecord": "Record again",
+      "stop": "Stop"
+    },
+    "verificationIntro": {
+      "title": "Keep Delbar real",
+      "body": "We ask everyone for a quick 3-angle selfie. It's compared automatically against your photos to confirm it's really you. The selfie is encrypted, never shown on your profile, and never shared with anyone. Pass it, and you'll get a verified badge on your profile.",
+      "cta": "Confirm"
+    },
+    "verificationCamera": {
+      "title": "Get ready for your selfie",
+      "lookStraight": "Look straight at the camera",
+      "keepInOval": "Keep your face inside the oval",
+      "turnLeft": "Now turn slightly left",
+      "turnRight": "Now turn slightly right",
+      "capture": "Capture",
+      "retry": "Try again"
+    },
+    "review": {
+      "title": "Your profile is complete",
+      "body": "We're reviewing your selfie now. Reopen this screen in a little while to see if you're all set.",
+      "step1": "Profile submitted",
+      "step2": "Under review",
+      "step3": "Access granted",
+      "continue": "Continue"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+services/api/uploads/*
+!services/api/uploads/.gitkeep
+dist/
+.expo/
+.turbo/
+*.log
+.env
+.env.local
+.DS_Store
+coverage/
+ios/Pods/
+android/.gradle/

@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Delbar",
+    "slug": "delbar",
+    "scheme": "delbar",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "برای گرفتن عکس پروفایل و تأیید هویت به دوربین نیاز داریم.",
+        "NSPhotoLibraryUsageDescription": "برای انتخاب عکس پروفایل به گالری نیاز داریم.",
+        "NSMicrophoneUsageDescription": "برای ضبط پاسخ صوتی به میکروفون نیاز داریم.",
+        "NSLocationWhenInUseUsageDescription": "برای پیشنهاد افراد نزدیک به موقعیت مکانی نیاز داریم."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#18121F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": ["CAMERA", "RECORD_AUDIO", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "برای گرفتن عکس پروفایل و تأیید هویت به دوربین نیاز داریم."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "برای انتخاب عکس پروفایل به گالری نیاز داریم."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "برای پیشنهاد افراد نزدیک به موقعیت مکانی نیاز داریم."
+        }
+      ]
+    ]
+  }
+}
