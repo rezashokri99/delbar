@@ -8,7 +8,7 @@ import { useAuthStore } from '../store/authStore';
  */
 export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:4100';
 
-export const apiClient = axios.create({ baseURL: API_BASE_URL });
+export const apiClient = axios.create({ baseURL: API_BASE_URL, timeout: 10000 });
 
 apiClient.interceptors.request.use((config) => {
   const token = useAuthStore.getState().token;

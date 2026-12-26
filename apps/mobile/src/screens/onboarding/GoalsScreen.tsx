@@ -85,11 +85,11 @@ const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },
   optionWrap: { marginBottom: 0 },
   visibilityRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.sm },
-  checkbox: { width: 20, height: 20, borderRadius: 6, borderWidth: 2, borderColor: colors.ivoryFaint },
+  checkbox: { width: 20, height: 20, borderRadius: 6, borderWidth: 2, borderColor: colors.textMuted },
   checkboxOn: { backgroundColor: colors.saffron, borderColor: colors.saffron },
   modalBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
   modalCard: {
-    backgroundColor: colors.nightRaised,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: radii.lg,
     borderTopRightRadius: radii.lg,
     padding: spacing.lg,

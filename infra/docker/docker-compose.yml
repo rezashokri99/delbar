@@ -21,5 +21,29 @@ services:
     ports:
       - "6381:6379"
 
+  api:
+    build:
+      context: ../..
+      dockerfile: services/api/Dockerfile
+    container_name: delbar-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://delbar:delbar_dev_password@postgres:5432/delbar?schema=public
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me-in-production}
+      JWT_EXPIRES_IN: 30d
+      KAVENEGAR_API_KEY: ${KAVENEGAR_API_KEY:-}
+      KAVENEGAR_OTP_TEMPLATE: ${KAVENEGAR_OTP_TEMPLATE:-verify}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      PORT: 4100
+    ports:
+      - "4100:4100"
+    volumes:
+      - delbar-api-uploads:/app/services/api/uploads
+    depends_on:
+      - postgres
+      - redis
+
 volumes:
   delbar-postgres-data:
+  delbar-api-uploads:

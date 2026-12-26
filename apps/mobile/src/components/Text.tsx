@@ -7,7 +7,7 @@ export function Heading({ style, children, ...rest }: TextProps) {
   const { fonts, textAlign } = useLocale();
   return (
     <Text
-      style={[{ fontFamily: fonts.display, fontSize: type.display, color: colors.ivory, textAlign }, style]}
+      style={[{ fontFamily: fonts.display, fontSize: type.display, color: colors.textPrimary, textAlign }, style]}
       {...rest}
     >
       {children}
@@ -20,7 +20,7 @@ export function Title(props: TextProps) {
   return (
     <Text
       style={[
-        { fontFamily: fonts.medium, fontSize: type.title, color: colors.ivory, textAlign },
+        { fontFamily: fonts.medium, fontSize: type.title, color: colors.textPrimary, textAlign },
         props.style,
       ]}
       {...props}
@@ -33,7 +33,7 @@ export function Body(props: TextProps) {
   return (
     <Text
       style={[
-        { fontFamily: fonts.body, fontSize: type.body, color: colors.ivoryDim, textAlign, lineHeight: 22 },
+        { fontFamily: fonts.body, fontSize: type.body, color: colors.textSecondary, textAlign, lineHeight: 22 },
         props.style,
       ]}
       {...props}
@@ -46,7 +46,7 @@ export function Caption(props: TextProps) {
   return (
     <Text
       style={[
-        { fontFamily: fonts.body, fontSize: type.caption, color: colors.ivoryFaint, textAlign },
+        { fontFamily: fonts.body, fontSize: type.caption, color: colors.textMuted, textAlign },
         props.style,
       ]}
       {...props}

@@ -14,7 +14,7 @@ export function TextField({ label, style, ...rest }: TextFieldProps) {
     <View style={styles.wrap}>
       {label && <Caption>{label}</Caption>}
       <TextInput
-        placeholderTextColor={colors.ivoryFaint}
+        placeholderTextColor={colors.textMuted}
         style={[
           styles.input,
           { fontFamily: fonts.body, textAlign, writingDirection: textAlign === 'right' ? 'rtl' : 'ltr' },
@@ -29,11 +29,11 @@ export function TextField({ label, style, ...rest }: TextFieldProps) {
 const styles = StyleSheet.create({
   wrap: { gap: spacing.xs },
   input: {
-    backgroundColor: colors.nightRaised,
+    backgroundColor: colors.surface,
     borderRadius: radii.md,
     paddingHorizontal: spacing.md,
     height: 56,
-    color: colors.ivory,
+    color: colors.textPrimary,
     fontSize: type.body,
   },
 });

@@ -29,7 +29,8 @@
     "resendIn": "Resend code in",
     "resendNow": "Resend code",
     "invalidCode": "That code is wrong or expired",
-    "verify": "Verify code"
+    "verify": "Verify code",
+    "devCodeNotice": "SMS isn't wired up yet — test code entered automatically"
   },
   "interstitial": {
     "glimpse1Title": "Your profile is a small, real glimpse of you",

@@ -130,15 +130,15 @@ export function PromptsScreen() {
 
 const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },
-  answerCard: { backgroundColor: colors.nightRaisedHigh, borderRadius: radii.md, padding: spacing.md, gap: 4, borderWidth: 1, borderColor: colors.saffron },
+  answerCard: { backgroundColor: colors.surfaceHigh, borderRadius: radii.md, padding: spacing.md, gap: 4, borderWidth: 1, borderColor: colors.saffron },
   tabs: { marginVertical: spacing.sm },
-  tab: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radii.pill, backgroundColor: colors.nightRaised, marginRight: spacing.sm },
+  tab: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radii.pill, backgroundColor: colors.surface, marginRight: spacing.sm },
   tabActive: { backgroundColor: colors.saffron },
-  tabLabelActive: { color: colors.night },
-  stemCard: { backgroundColor: colors.nightRaised, borderRadius: radii.md, padding: spacing.md },
+  tabLabelActive: { color: colors.textPrimary },
+  stemCard: { backgroundColor: colors.surface, borderRadius: radii.md, padding: spacing.md },
   modalBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
   modalCard: {
-    backgroundColor: colors.nightRaised,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: radii.lg,
     borderTopRightRadius: radii.lg,
     padding: spacing.lg,

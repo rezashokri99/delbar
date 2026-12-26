@@ -25,8 +25,8 @@ export function LoginScreen() {
     setLoading(true);
     setError(null);
     try {
-      await authApi.sendOtp(e164);
-      navigation.navigate('Otp', { phone: e164 });
+      const { data } = await authApi.sendOtp(e164);
+      navigation.navigate('Otp', { phone: e164, devCode: data.devCode });
     } catch {
       setError(t.common.somethingWentWrong);
     } finally {
@@ -41,7 +41,7 @@ export function LoginScreen() {
       }
     >
       <Pressable onPress={() => setLocale(locale === 'fa' ? 'en' : 'fa')} style={styles.langToggle}>
-        <Text style={{ color: colors.ivoryDim }}>{t.languageToggle}</Text>
+        <Text style={{ color: colors.textSecondary }}>{t.languageToggle}</Text>
       </Pressable>
 
       <Heading style={styles.title}>{t.auth.title}</Heading>
@@ -77,13 +77,13 @@ const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },
   row: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
   countryBox: {
-    backgroundColor: colors.nightRaised,
+    backgroundColor: colors.surface,
     borderRadius: 16,
     paddingHorizontal: spacing.md,
     justifyContent: 'center',
     gap: 4,
   },
-  flag: { color: colors.ivory, fontSize: 16 },
+  flag: { color: colors.textPrimary, fontSize: 16 },
   orDivider: { textAlign: 'center', marginTop: spacing.lg, marginBottom: spacing.sm },
   privacy: { textAlign: 'center', marginTop: spacing.lg },
 });

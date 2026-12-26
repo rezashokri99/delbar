@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { OtpProvider, OtpSendResult, OtpVerifyResult } from '../otp.interface';
+import { OtpProvider, OtpSendResult } from '../otp.interface';
 
 /**
  * Fallback Iran OTP provider, used if KavenegarProvider has a delivery
@@ -18,11 +18,6 @@ export class SmsIrProvider implements OtpProvider {
 
   async send(e164Phone: string, code: string): Promise<OtpSendResult> {
     this.logger.log(`[stub] sending OTP ${code} to ${e164Phone} via SMS.ir`);
-    return { success: true, providerRef: `stub-${Date.now()}` };
-  }
-
-  async verify(e164Phone: string, _code: string): Promise<OtpVerifyResult> {
-    this.logger.log(`[stub] verifying OTP for ${e164Phone}`);
-    return { valid: true };
+    return { success: true, providerRef: `stub-${Date.now()}`, devCode: code };
   }
 }

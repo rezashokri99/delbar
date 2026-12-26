@@ -24,6 +24,6 @@ export function VisibilityToggle({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  checkbox: { width: 20, height: 20, borderRadius: 6, borderWidth: 2, borderColor: colors.ivoryFaint },
+  checkbox: { width: 20, height: 20, borderRadius: 6, borderWidth: 2, borderColor: colors.textMuted },
   checkboxOn: { backgroundColor: colors.saffron, borderColor: colors.saffron },
 });

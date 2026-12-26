@@ -11,15 +11,16 @@ import { useLocale } from '../i18n/LocaleContext';
  * Full-bleed pacing screen shown between data-collection steps. Rather
  * than stock photography (none is available to bundle here, and licensing
  * real photos for a dating app needs a decision we shouldn't make
- * silently), each interstitial is a gradient moment in the pomegranate/
- * saffron/night palette — consistent with the Yalda-night brand concept
- * and avoids an unlicensed-asset problem outright. Swap in real
- * photography here once the product has a shoot to draw from.
+ * silently), each interstitial is a soft tint of the pomegranate accent
+ * against the app's own light background — a gentle color moment, not a
+ * dark detour, so it stays consistent with the rest of the (now light)
+ * app. Swap in real photography here once the product has a shoot to
+ * draw from.
  */
 export function Interstitial({ title, onContinue }: { title: string; onContinue: () => void }) {
   const { t } = useLocale();
   return (
-    <LinearGradient colors={[colors.pomegranateDeep, colors.night]} style={styles.fill}>
+    <LinearGradient colors={['#F7DADD', colors.background]} style={styles.fill}>
       <SafeAreaView style={styles.safe}>
         <View style={styles.spacer} />
         <Heading style={styles.title}>{title}</Heading>

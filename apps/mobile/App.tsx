@@ -14,7 +14,7 @@ export default function App() {
   const fontsLoaded = useAppFonts();
 
   if (!fontsLoaded) {
-    return <View style={{ flex: 1, backgroundColor: colors.night }} />;
+    return <View style={{ flex: 1, backgroundColor: colors.background }} />;
   }
 
   return (
@@ -22,7 +22,7 @@ export default function App() {
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
           <LocaleProvider>
-            <StatusBar style="light" />
+            <StatusBar style="dark" />
             <RootNavigator />
           </LocaleProvider>
         </QueryClientProvider>

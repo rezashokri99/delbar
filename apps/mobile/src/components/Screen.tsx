@@ -58,7 +58,7 @@ export function Screen({ children, progress, onBack, scroll = true, footer }: Sc
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.night },
+  safe: { flex: 1, backgroundColor: colors.background },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
   chevron: {
     width: 10,
     height: 10,
-    borderColor: colors.ivory,
+    borderColor: colors.textPrimary,
     borderBottomWidth: 2,
     borderLeftWidth: 2,
   },

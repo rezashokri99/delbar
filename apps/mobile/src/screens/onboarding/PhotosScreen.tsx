@@ -100,19 +100,19 @@ export function PhotosScreen() {
 
 const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },
-  tipBanner: { backgroundColor: colors.nightRaised, borderRadius: radii.md, padding: spacing.md, gap: 4 },
-  tipTitle: { color: colors.ivory },
+  tipBanner: { backgroundColor: colors.surface, borderRadius: radii.md, padding: spacing.md, gap: 4 },
+  tipTitle: { color: colors.textPrimary },
   link: { color: colors.saffron, marginTop: spacing.xs },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.md },
   slot: {
     width: '31%',
     aspectRatio: 0.75,
     borderRadius: radii.md,
-    backgroundColor: colors.nightRaised,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
   },
   slotImage: { width: '100%', height: '100%' },
-  plus: { fontSize: 24, color: colors.ivoryFaint },
+  plus: { fontSize: 24, color: colors.textMuted },
 });

@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   },
   instruction: { textAlign: 'center' },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: spacing.sm, marginTop: spacing.sm },
-  dot: { width: 10, height: 10, borderRadius: radii.pill, backgroundColor: colors.nightRaised },
+  dot: { width: 10, height: 10, borderRadius: radii.pill, backgroundColor: colors.surface },
   dotDone: { backgroundColor: colors.success },
   dotActive: { borderWidth: 2, borderColor: colors.saffron },
   footer: { padding: spacing.lg },

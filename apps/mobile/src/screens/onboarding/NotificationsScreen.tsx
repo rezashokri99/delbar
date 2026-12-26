@@ -49,6 +49,6 @@ export function NotificationsScreen() {
 
 const styles = StyleSheet.create({
   emoji: { fontSize: 40 },
-  pwaBox: { backgroundColor: colors.nightRaised, borderRadius: radii.md, padding: spacing.md, marginTop: spacing.lg, gap: 4 },
-  pwaTitle: { color: colors.ivory },
+  pwaBox: { backgroundColor: colors.surface, borderRadius: radii.md, padding: spacing.md, marginTop: spacing.lg, gap: 4 },
+  pwaTitle: { color: colors.textPrimary },
 });

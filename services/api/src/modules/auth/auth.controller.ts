@@ -9,7 +9,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('otp/send')
-  sendOtp(@Body() dto: SendOtpDto): Promise<{ sent: boolean }> {
+  sendOtp(@Body() dto: SendOtpDto): Promise<{ sent: boolean; devCode?: string }> {
     return this.authService.sendOtp(dto.phone);
   }
 

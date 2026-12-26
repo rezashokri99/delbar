@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
   track: {
     height: 4,
     borderRadius: radii.pill,
-    backgroundColor: colors.nightRaised,
+    backgroundColor: colors.surface,
     overflow: 'hidden',
   },
   fill: {

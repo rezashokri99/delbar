@@ -33,11 +33,14 @@ export class AuthService {
     private readonly config: ConfigService,
   ) {}
 
-  async sendOtp(phone: string): Promise<{ sent: boolean }> {
+  async sendOtp(phone: string): Promise<{ sent: boolean; devCode?: string }> {
     const code = this.otpCodeStore.generateCode();
     await this.otpCodeStore.save(phone, code);
     const result = await this.otpService.send(phone, code);
-    return { sent: result.success };
+    // devCode is only ever set by a provider that has no real vendor
+    // configured (see OtpSendResult) — never present once a real SMS
+    // account is wired up, so this is safe to forward as-is.
+    return { sent: result.success, devCode: result.devCode };
   }
 
   async verifyOtp(phone: string, code: string): Promise<AuthResult> {

@@ -15,7 +15,7 @@ const RootStack = createNativeStackNavigator();
 
 const navTheme = {
   ...DefaultTheme,
-  colors: { ...DefaultTheme.colors, background: colors.night },
+  colors: { ...DefaultTheme.colors, background: colors.background },
 };
 
 export function RootNavigator() {
@@ -56,7 +56,7 @@ export function RootNavigator() {
 
   if (!hydrated || (token && !resolvedOnboardingRoute)) {
     return (
-      <View style={{ flex: 1, backgroundColor: colors.night, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }}>
         <ActivityIndicator color={colors.pomegranate} />
       </View>
     );

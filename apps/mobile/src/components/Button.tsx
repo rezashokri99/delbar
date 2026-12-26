@@ -32,7 +32,7 @@ export function Button({ label, onPress, disabled, loading, variant = 'primary' 
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={colors.ivory} />
+        <ActivityIndicator color={colors.textPrimary} />
       ) : (
         <Text
           style={[
@@ -57,10 +57,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   primary: { backgroundColor: colors.pomegranate },
-  secondary: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.ivoryFaint },
+  secondary: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.textMuted },
   telegram: { backgroundColor: '#2AABEE', flexDirection: 'row', gap: spacing.sm },
   disabled: { opacity: 0.4 },
   pressed: { opacity: 0.85 },
-  label: { color: colors.ivory, fontSize: type.body },
-  secondaryLabel: { color: colors.ivoryDim },
+  label: { color: colors.textPrimary, fontSize: type.body },
+  secondaryLabel: { color: colors.textSecondary },
 });

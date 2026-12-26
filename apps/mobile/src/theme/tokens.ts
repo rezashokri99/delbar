@@ -1,26 +1,27 @@
 /**
- * Delbar design tokens.
+ * Delbar design tokens — light theme.
  *
- * Direction deliberately chosen to avoid the two most common "AI dating
- * app" defaults — cream+terracotta, and near-black+single neon accent.
- * Instead: a deep indigo night (not pure black) paired with two warm,
- * culturally-grounded accents — pomegranate (انار, a recurring symbol in
- * Persian poetry and the Yalda-night tradition of togetherness) and
- * saffron (زعفران). Two coordinated warm accents read as considered
- * rather than a single arbitrary "brand color."
+ * Switched from an earlier dark-mode direction after the first look:
+ * readability on a phone in daylight matters more than a moody palette,
+ * and the competitor's own light theme is in fact easy to read. Kept the
+ * same color *story* that made the dark version distinctive rather than
+ * reverting to a generic look — pomegranate (انار) and saffron (زعفران),
+ * the Yalda-night pairing — just reapplied to a light surface instead of
+ * a dark one, with a faint rose warmth in the background (not a flat
+ * neutral cream) so it still reads as "this" palette, not a template.
  */
 export const colors = {
-  night: '#18121F',
-  nightRaised: '#241A2E',
-  nightRaisedHigh: '#2E2239',
+  background: '#FBF6F2',
+  surface: '#FFFFFF',
+  surfaceHigh: '#F2E9DD',
   pomegranate: '#B3273A',
   pomegranateDeep: '#7A1526',
-  saffron: '#E8A33D',
-  ivory: '#F3ECE0',
-  ivoryDim: '#B8AFC2',
-  ivoryFaint: '#8A8096',
-  danger: '#D9534F',
-  success: '#4C9A6A',
+  saffron: '#D98B1E',
+  textPrimary: '#241A1D',
+  textSecondary: '#6B5F58',
+  textMuted: '#A89C8F',
+  danger: '#C0392B',
+  success: '#3C7A54',
 } as const;
 
 export const spacing = {

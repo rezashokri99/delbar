@@ -7,7 +7,8 @@ export interface AuthResult {
 }
 
 export const authApi = {
-  sendOtp: (phone: string) => apiClient.post<{ sent: boolean }>('/auth/otp/send', { phone }),
+  sendOtp: (phone: string) =>
+    apiClient.post<{ sent: boolean; devCode?: string }>('/auth/otp/send', { phone }),
 
   verifyOtp: (phone: string, code: string) =>
     apiClient.post<AuthResult>('/auth/otp/verify', { phone, code }),

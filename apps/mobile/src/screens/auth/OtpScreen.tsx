@@ -24,6 +24,7 @@ export function OtpScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(RESEND_SECONDS);
+  const [devCode, setDevCode] = useState<string | undefined>(route.params.devCode);
   const inputs = useRef<(React.ComponentRef<typeof TextInput> | null)[]>([]);
 
   useEffect(() => {
@@ -31,6 +32,18 @@ export function OtpScreen() {
     const id = setInterval(() => setSecondsLeft((s) => s - 1), 1000);
     return () => clearInterval(id);
   }, [secondsLeft]);
+
+  // Temporary, until a real SMS vendor is configured on the backend: the
+  // send response carries the code directly (see AuthStackParamList),
+  // so auto-fill and auto-verify instead of making the tester copy it off
+  // a server log. Remove this effect once devCode stops showing up.
+  useEffect(() => {
+    if (devCode && devCode.length === CODE_LENGTH) {
+      setDigits(devCode.split(''));
+      handleVerify(devCode);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [devCode]);
 
   async function handleVerify(code: string) {
     setLoading(true);
@@ -63,7 +76,8 @@ export function OtpScreen() {
 
   async function handleResend() {
     setSecondsLeft(RESEND_SECONDS);
-    await authApi.sendOtp(phone);
+    const { data } = await authApi.sendOtp(phone);
+    setDevCode(data.devCode);
   }
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
@@ -75,6 +89,14 @@ export function OtpScreen() {
       <Body>
         {t.auth.otpSubtitle} {phone}
       </Body>
+
+      {devCode && (
+        <View style={styles.devBanner}>
+          <Caption style={styles.devBannerText}>
+            {t.auth.devCodeNotice}: {devCode}
+          </Caption>
+        </View>
+      )}
 
       <View style={styles.codeRow}>
         {digits.map((d, i) => (
@@ -115,13 +137,20 @@ export function OtpScreen() {
 
 const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },
+  devBanner: {
+    backgroundColor: colors.surfaceHigh,
+    borderRadius: radii.md,
+    padding: spacing.sm,
+    marginTop: spacing.sm,
+  },
+  devBannerText: { textAlign: 'center' },
   codeRow: { flexDirection: 'row', gap: spacing.sm, marginVertical: spacing.lg },
   codeBox: {
     width: 44,
     height: 56,
     borderRadius: radii.md,
-    backgroundColor: colors.nightRaised,
-    color: colors.ivory,
+    backgroundColor: colors.surface,
+    color: colors.textPrimary,
     textAlign: 'center',
     fontSize: 20,
   },

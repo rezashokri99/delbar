@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },
   steps: { marginTop: spacing.xl, gap: spacing.md },
   stepRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  stepDot: { width: 16, height: 16, borderRadius: radii.pill, backgroundColor: colors.nightRaised },
+  stepDot: { width: 16, height: 16, borderRadius: radii.pill, backgroundColor: colors.surface },
   stepDotDone: { backgroundColor: colors.success },
-  stepLabelDone: { color: colors.ivory },
+  stepLabelDone: { color: colors.textPrimary },
 });

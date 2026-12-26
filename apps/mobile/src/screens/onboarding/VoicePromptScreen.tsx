@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { Audio } from 'expo-av';
+import { useAudioRecorder, RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync } from 'expo-audio';
 import { VOICE_PROMPT_STEMS, type PromptStem } from '@app/shared-types';
 import { Screen } from '../../components/Screen';
 import { Heading, Body, Caption } from '../../components/Text';
@@ -16,8 +16,9 @@ const MAX_SECONDS = 30;
 export function VoicePromptScreen() {
   const { t, locale } = useLocale();
   const navigation = useNavigation<any>();
+  const audioRecorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
   const [stem, setStem] = useState<PromptStem | null>(null);
-  const [recording, setRecording] = useState<Audio.Recording | null>(null);
+  const [isRecording, setIsRecording] = useState(false);
   const [uri, setUri] = useState<string | null>(null);
   const [seconds, setSeconds] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -30,27 +31,26 @@ export function VoicePromptScreen() {
   }, []);
 
   async function startRecording() {
-    const permission = await Audio.requestPermissionsAsync();
+    const permission = await requestRecordingPermissionsAsync();
     if (!permission.granted) return;
-    await Audio.setAudioModeAsync({ allowsRecordingIOS: true, playsInSilentModeIOS: true });
-    const { recording: rec } = await Audio.Recording.createAsync(Audio.RecordingOptionsPresets.HIGH_QUALITY);
-    setRecording(rec);
+    await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+    audioRecorder.record();
+    setIsRecording(true);
     setSeconds(0);
     timerRef.current = setInterval(() => {
       setSeconds((s) => {
-        if (s + 1 >= MAX_SECONDS) stopRecording(rec);
+        if (s + 1 >= MAX_SECONDS) stopRecording();
         return s + 1;
       });
     }, 1000);
   }
 
-  async function stopRecording(rec?: Audio.Recording) {
-    const target = rec ?? recording;
-    if (!target) return;
+  async function stopRecording() {
+    if (!isRecording) return;
     if (timerRef.current) clearInterval(timerRef.current);
-    await target.stopAndUnloadAsync();
-    setUri(target.getURI());
-    setRecording(null);
+    await audioRecorder.stop();
+    setUri(audioRecorder.uri);
+    setIsRecording(false);
   }
 
   async function handleContinue() {
@@ -106,12 +106,12 @@ export function VoicePromptScreen() {
           {t.onboarding.voicePrompt.maxDuration}
         </Caption>
         <Pressable
-          style={[styles.micButton, recording && styles.micButtonActive]}
-          onPress={recording ? () => stopRecording() : startRecording}
+          style={[styles.micButton, isRecording && styles.micButtonActive]}
+          onPress={isRecording ? stopRecording : startRecording}
         >
-          <Body style={styles.micIcon}>{recording ? '■' : '●'}</Body>
+          <Body style={styles.micIcon}>{isRecording ? '■' : '●'}</Body>
         </Pressable>
-        <Caption>{recording ? t.onboarding.voicePrompt.stop : uri ? t.onboarding.voicePrompt.rerecord : t.onboarding.voicePrompt.recordHint}</Caption>
+        <Caption>{isRecording ? t.onboarding.voicePrompt.stop : uri ? t.onboarding.voicePrompt.rerecord : t.onboarding.voicePrompt.recordHint}</Caption>
       </View>
     </Screen>
   );
@@ -119,19 +119,19 @@ export function VoicePromptScreen() {
 
 const styles = StyleSheet.create({
   title: { marginTop: spacing.lg },
-  stemCard: { backgroundColor: colors.nightRaised, borderRadius: radii.md, padding: spacing.md, marginBottom: spacing.sm },
+  stemCard: { backgroundColor: colors.surface, borderRadius: radii.md, padding: spacing.md, marginBottom: spacing.sm },
   skipLink: { textAlign: 'center', color: colors.saffron, marginTop: spacing.md },
   recordBox: { alignItems: 'center', justifyContent: 'center', marginTop: spacing.xxl, gap: spacing.md },
   micButton: {
     width: 88,
     height: 88,
     borderRadius: radii.pill,
-    backgroundColor: colors.nightRaised,
+    backgroundColor: colors.surface,
     borderWidth: 2,
     borderColor: colors.pomegranate,
     alignItems: 'center',
     justifyContent: 'center',
   },
   micButtonActive: { backgroundColor: colors.pomegranate },
-  micIcon: { fontSize: 28, color: colors.ivory },
+  micIcon: { fontSize: 28, color: colors.textPrimary },
 });
