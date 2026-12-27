@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Screen } from '../../components/Screen';
 import { Heading, Body, Caption } from '../../components/Text';
@@ -8,7 +8,7 @@ import { useLocale } from '../../i18n/LocaleContext';
 import { onboardingApi } from '../../api/onboarding';
 import { colors, radii, spacing } from '../../theme/tokens';
 
-type Stage = 'submitted' | 'reviewing' | 'granted';
+type Stage = 'submitted' | 'reviewing' | 'granted' | 'rejected';
 
 export function ReviewScreen() {
   const { t } = useLocale();
@@ -20,7 +20,9 @@ export function ReviewScreen() {
     async function poll() {
       try {
         const { data } = await onboardingApi.getVerificationStatus();
-        if (!cancelled && data.userStatus === 'active') setStage('granted');
+        if (cancelled) return;
+        if (data.userStatus === 'active') setStage('granted');
+        else if (data.attemptStatus === 'rejected') setStage('rejected');
       } catch {
         // keep showing "reviewing" — a transient network issue shouldn't flip the UI to an error
       }
@@ -32,6 +34,22 @@ export function ReviewScreen() {
       clearInterval(id);
     };
   }, []);
+
+  if (stage === 'rejected') {
+    return (
+      <Screen
+        footer={
+          <Button
+            label={t.common.retry}
+            onPress={() => navigation.navigate('VerificationCamera')}
+          />
+        }
+      >
+        <Heading style={styles.title}>{t.onboarding.review.rejectedTitle}</Heading>
+        <Body>{t.onboarding.review.rejectedBody}</Body>
+      </Screen>
+    );
+  }
 
   const steps: { key: Stage; label: string }[] = [
     { key: 'submitted', label: t.onboarding.review.step1 },
@@ -55,7 +73,11 @@ export function ReviewScreen() {
       <View style={styles.steps}>
         {steps.map((s, i) => (
           <View key={s.key} style={styles.stepRow}>
-            <View style={[styles.stepDot, i <= currentIndex && styles.stepDotDone]} />
+            {i === currentIndex && stage !== 'granted' ? (
+              <ActivityIndicator size="small" color={colors.pomegranate} style={styles.stepDot} />
+            ) : (
+              <View style={[styles.stepDot, i <= currentIndex && styles.stepDotDone]} />
+            )}
             <Caption style={i <= currentIndex ? styles.stepLabelDone : undefined}>{s.label}</Caption>
           </View>
         ))}

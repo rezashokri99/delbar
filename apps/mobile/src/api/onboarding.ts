@@ -104,5 +104,6 @@ export const onboardingApi = {
     });
   },
 
-  getVerificationStatus: () => apiClient.get<{ userStatus: string }>('/onboarding/verification/status'),
+  getVerificationStatus: () =>
+    apiClient.get<{ userStatus: string; attemptStatus: string | null }>('/onboarding/verification/status'),
 };

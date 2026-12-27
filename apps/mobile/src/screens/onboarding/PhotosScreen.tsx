@@ -51,7 +51,7 @@ export function PhotosScreen() {
         return next;
       });
     } catch (e: any) {
-      setError(e?.response?.data?.message ?? t.onboarding.photos.noFaceError);
+      setError(e?.response?.data?.message ?? t.common.somethingWentWrong);
     } finally {
       setUploadingIndex(null);
     }

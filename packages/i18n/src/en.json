@@ -239,7 +239,9 @@
       "step1": "Profile submitted",
       "step2": "Under review",
       "step3": "Access granted",
-      "continue": "Continue"
+      "continue": "Continue",
+      "rejectedTitle": "Your selfie didn't match your profile photo",
+      "rejectedBody": "Make sure you have good lighting and your face is clearly in frame, then try again."
     }
   }
 }

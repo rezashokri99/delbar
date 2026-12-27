@@ -75,17 +75,26 @@ export class FaceMatchLivenessProvider implements LivenessProvider, OnModuleInit
       return { approved: false, reason: 'no face detected in profile photo' };
     }
 
+    // Only the straight-on angle is reliably comparable to a frontal profile
+    // photo — face-api.js's descriptors are noticeably less stable across
+    // the "turn left"/"turn right" angles, so requiring a majority of all 3
+    // selfies to match rejected real, same-person submissions in testing.
+    // One genuine match is strong evidence; it still rejects a clearly
+    // different face (none of the 3 angles would match at all).
     let matchedCount = 0;
+    const distances: number[] = [];
     for (const selfie of selfieBuffers) {
       const descriptor = await this.descriptorFor(selfie);
       if (!descriptor) continue;
       const bestDistance = Math.min(
         ...referenceDescriptors.map((ref) => faceapi.euclideanDistance(descriptor, ref)),
       );
+      distances.push(Number(bestDistance.toFixed(3)));
       if (bestDistance <= MATCH_DISTANCE_THRESHOLD) matchedCount++;
     }
+    this.logger.log(`match distances: [${distances.join(', ')}] (threshold ${MATCH_DISTANCE_THRESHOLD})`);
 
-    if (matchedCount < Math.ceil(selfieBuffers.length / 2)) {
+    if (matchedCount === 0) {
       return { approved: false, reason: 'selfie does not match profile photo' };
     }
     return { approved: true };

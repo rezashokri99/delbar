@@ -425,7 +425,11 @@ export class OnboardingService {
   async getVerificationStatus(userId: string) {
     const user = await this.prisma.user.findUnique({ where: { id: userId } });
     if (!user) throw new NotFoundException('User not found');
-    return { userStatus: user.status };
+    const latestAttempt = await this.prisma.verificationAttempt.findFirst({
+      where: { userId },
+      orderBy: { createdAt: 'desc' },
+    });
+    return { userStatus: user.status, attemptStatus: latestAttempt?.status ?? null };
   }
 
   async getFullProfile(userId: string) {
