@@ -348,7 +348,20 @@ export class OnboardingService {
     });
     await this.markStepComplete(userId, 'verification');
 
-    const result = await this.liveness.check(selfies.map((s) => s.buffer));
+    const profile = await this.prisma.profile.findUnique({ where: { userId } });
+    const referencePhotos = profile
+      ? await this.prisma.photo.findMany({
+          where: { profileId: profile.id, isPrimary: true, hasFaceDetected: true },
+        })
+      : [];
+    const referenceBuffers = await Promise.all(
+      referencePhotos.map((p) => this.storage.read(p.url)),
+    );
+
+    const result = await this.liveness.check(
+      selfies.map((s) => s.buffer),
+      referenceBuffers,
+    );
     const finalStatus = result.approved ? 'approved' : 'rejected';
 
     await this.prisma.verificationAttempt.update({

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { ageFromBirthDate, birthdayToGregorianDate, MIN_SIGNUP_AGE } from '@app/shared-types';
 import { interpolate, localizeNumber } from '@app/i18n';
@@ -15,6 +16,7 @@ import { colors, radii, spacing } from '../../theme/tokens';
 export function BirthdayScreen() {
   const { t, locale } = useLocale();
   const navigation = useNavigation<any>();
+  const insets = useSafeAreaInsets();
   const [calendar, setCalendar] = useState<'jalali' | 'gregorian'>('jalali');
   const [year, setYear] = useState('');
   const [month, setMonth] = useState('');
@@ -99,7 +101,7 @@ export function BirthdayScreen() {
 
       <Modal visible={showConfirm} transparent animationType="slide" onRequestClose={() => setShowConfirm(false)}>
         <View style={styles.modalBackdrop}>
-          <View style={styles.modalCard}>
+          <View style={[styles.modalCard, { paddingBottom: Math.max(insets.bottom, spacing.lg) }]}>
             {parsed && (
               <>
                 <Title>

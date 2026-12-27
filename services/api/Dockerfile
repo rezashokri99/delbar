@@ -9,6 +9,17 @@ RUN apk add --no-cache libc6-compat openssl \
  && npm install -g pnpm@9.15.0
 WORKDIR /app
 
+# ---- face-match model weights (cached independently of app code) ----
+FROM ${NODE_IMAGE} AS face-models
+RUN apk add --no-cache curl
+WORKDIR /models
+RUN BASE=https://raw.githubusercontent.com/vladmandic/face-api/master/model; \
+    for f in tiny_face_detector_model-weights_manifest.json tiny_face_detector_model.bin \
+             face_landmark_68_model-weights_manifest.json face_landmark_68_model.bin \
+             face_recognition_model-weights_manifest.json face_recognition_model.bin; do \
+      curl -sL -o "$f" "$BASE/$f"; \
+    done
+
 # ---- manifests only (best layer caching) ----
 FROM base AS manifests
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -56,6 +67,7 @@ COPY --from=build --chown=node:node /app/packages/i18n/package.json ./packages/i
 COPY --from=build --chown=node:node /app/services/api/dist ./services/api/dist
 COPY --from=build --chown=node:node /app/services/api/prisma ./services/api/prisma
 COPY --from=build --chown=node:node /app/services/api/package.json ./services/api/
+COPY --from=face-models --chown=node:node /models ./services/api/models
 USER node
 WORKDIR /app/services/api
 EXPOSE 4100

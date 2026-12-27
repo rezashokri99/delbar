@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View, ScrollView, Pressable } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { colors, spacing } from '../theme/tokens';
 import { ProgressBar } from './ProgressBar';
@@ -21,10 +21,11 @@ interface ScreenProps {
 export function Screen({ children, progress, onBack, scroll = true, footer }: ScreenProps) {
   const navigation = useNavigation();
   const { isRtl } = useLocale();
+  const insets = useSafeAreaInsets();
   const Content = scroll ? ScrollView : View;
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+    <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.header}>
         {onBack !== undefined ? (
           <Pressable
@@ -52,7 +53,11 @@ export function Screen({ children, progress, onBack, scroll = true, footer }: Sc
       >
         {children}
       </Content>
-      {footer && <View style={styles.footer}>{footer}</View>}
+      {footer && (
+        <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, spacing.lg) }]}>
+          {footer}
+        </View>
+      )}
     </SafeAreaView>
   );
 }

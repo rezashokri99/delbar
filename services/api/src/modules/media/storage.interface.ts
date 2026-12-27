@@ -11,5 +11,6 @@ export interface StoredFile {
  */
 export interface StorageProvider {
   save(buffer: Buffer, filename: string, mimeType: string): Promise<StoredFile>;
+  read(url: string): Promise<Buffer>;
   delete(key: string): Promise<void>;
 }

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { Screen } from '../../components/Screen';
 import { Heading, Body, Caption, Title } from '../../components/Text';
@@ -13,6 +14,7 @@ import { colors, radii, spacing } from '../../theme/tokens';
 export function NameScreen() {
   const { t } = useLocale();
   const navigation = useNavigation<any>();
+  const insets = useSafeAreaInsets();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [showWhy, setShowWhy] = useState(false);
@@ -60,7 +62,7 @@ export function NameScreen() {
 
       <Modal visible={showWhy} transparent animationType="slide" onRequestClose={() => setShowWhy(false)}>
         <View style={styles.modalBackdrop}>
-          <View style={styles.modalCard}>
+          <View style={[styles.modalCard, { paddingBottom: Math.max(insets.bottom, spacing.lg) }]}>
             <Title>{t.onboarding.name.whyTitle}</Title>
             <Body>{t.onboarding.name.whyBody}</Body>
             <Button label={t.common.done} onPress={() => setShowWhy(false)} />

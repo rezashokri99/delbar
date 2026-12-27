@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { PROMPT_BANK, type PromptCategory, type PromptStem } from '@app/shared-types';
 import { Screen } from '../../components/Screen';
@@ -23,6 +24,7 @@ const MAX_PROMPTS = 3;
 export function PromptsScreen() {
   const { t, locale } = useLocale();
   const navigation = useNavigation<any>();
+  const insets = useSafeAreaInsets();
   const [activeCategory, setActiveCategory] = useState<PromptCategory>(PROMPT_BANK[0].category);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [editingStem, setEditingStem] = useState<PromptStem | null>(null);
@@ -111,7 +113,7 @@ export function PromptsScreen() {
 
       <Modal visible={!!editingStem} transparent animationType="slide" onRequestClose={() => setEditingStem(null)}>
         <View style={styles.modalBackdrop}>
-          <View style={styles.modalCard}>
+          <View style={[styles.modalCard, { paddingBottom: Math.max(insets.bottom, spacing.lg) }]}>
             {editingStem && <Title>{locale === 'fa' ? editingStem.fa : editingStem.en}</Title>}
             <TextField
               placeholder={t.onboarding.prompts.answerPlaceholder}

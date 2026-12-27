@@ -64,7 +64,11 @@ export function VerificationCameraScreen() {
   const instructionKey = ANGLE_INSTRUCTIONS[step];
 
   return (
-    <Screen onBack={() => navigation.goBack()} scroll={false}>
+    <Screen
+      onBack={() => navigation.goBack()}
+      scroll={false}
+      footer={<Button label={t.onboarding.verificationCamera.capture} onPress={handleCapture} loading={loading} />}
+    >
       <Heading style={styles.title}>{t.onboarding.verificationCamera.title}</Heading>
 
       <View style={styles.cameraWrap}>
@@ -80,10 +84,6 @@ export function VerificationCameraScreen() {
       </View>
 
       {error && <Caption style={{ color: colors.danger }}>{error}</Caption>}
-
-      <View style={styles.footer}>
-        <Button label={t.onboarding.verificationCamera.capture} onPress={handleCapture} loading={loading} />
-      </View>
     </Screen>
   );
 }
@@ -105,5 +105,4 @@ const styles = StyleSheet.create({
   dot: { width: 10, height: 10, borderRadius: radii.pill, backgroundColor: colors.surface },
   dotDone: { backgroundColor: colors.success },
   dotActive: { borderWidth: 2, borderColor: colors.saffron },
-  footer: { padding: spacing.lg },
 });

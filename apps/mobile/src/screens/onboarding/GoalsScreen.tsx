@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { RELATIONSHIP_GOALS, type RelationshipGoal } from '@app/shared-types';
 import { Screen } from '../../components/Screen';
@@ -15,6 +16,7 @@ import { colors, radii, spacing } from '../../theme/tokens';
 export function GoalsScreen() {
   const { t } = useLocale();
   const navigation = useNavigation<any>();
+  const insets = useSafeAreaInsets();
   const [goal, setGoal] = useState<RelationshipGoal | null>(null);
   const [note, setNote] = useState('');
   const [visible, setVisible] = useState(true);
@@ -63,7 +65,7 @@ export function GoalsScreen() {
 
       <Modal visible={showNoteModal} transparent animationType="slide" onRequestClose={() => setShowNoteModal(false)}>
         <View style={styles.modalBackdrop}>
-          <View style={styles.modalCard}>
+          <View style={[styles.modalCard, { paddingBottom: Math.max(insets.bottom, spacing.lg) }]}>
             <Title>{t.onboarding.goals.addNoteLink}</Title>
             <TextField
               placeholder={t.onboarding.goals.notePlaceholder}
