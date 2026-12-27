@@ -110,6 +110,48 @@ export class OnboardingService {
     return { pushOptIn };
   }
 
+  async searchLocations(query: string) {
+    if (!query || query.trim().length < 2) return [];
+
+    const url = new URL('https://nominatim.openstreetmap.org/search');
+    url.searchParams.set('q', query.trim());
+    url.searchParams.set('format', 'jsonv2');
+    url.searchParams.set('addressdetails', '1');
+    url.searchParams.set('limit', '8');
+    url.searchParams.set('accept-language', 'fa,en');
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    try {
+      const response = await fetch(url, {
+        headers: { 'User-Agent': 'Delbar-App/1.0 (dating app location search)' },
+        signal: controller.signal,
+      });
+      if (!response.ok) return [];
+      const results = (await response.json()) as Array<{
+        lat: string;
+        lon: string;
+        display_name: string;
+        address?: Record<string, string>;
+      }>;
+      return results.map((r) => ({
+        label: r.display_name,
+        city:
+          r.address?.city ??
+          r.address?.town ??
+          r.address?.village ??
+          r.address?.state ??
+          r.display_name.split(',')[0],
+        latitude: parseFloat(r.lat),
+        longitude: parseFloat(r.lon),
+      }));
+    } catch {
+      return [];
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
   async saveLocation(userId: string, dto: LocationDto) {
     const profile = await this.upsertProfile(userId, {
       city: dto.city,

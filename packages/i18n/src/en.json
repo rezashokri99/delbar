@@ -78,7 +78,8 @@
       "subtitle": "We use your location to suggest people nearby. Only your neighborhood ever shows on your profile.",
       "placeholder": "Enter an address or neighborhood",
       "useCurrentLocation": "Use my current location",
-      "setLocation": "Set location"
+      "setLocation": "Set location",
+      "noResults": "No places found"
     },
     "gender": {
       "title": "Select your gender",

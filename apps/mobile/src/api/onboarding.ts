@@ -5,6 +5,13 @@ export interface OnboardingProgress {
   completedSteps: string[];
 }
 
+export interface LocationSearchResult {
+  label: string;
+  city: string;
+  latitude: number;
+  longitude: number;
+}
+
 export interface LocalFile {
   uri: string;
   name: string;
@@ -33,6 +40,9 @@ export const onboardingApi = {
 
   saveLocation: (city: string, neighborhood?: string, latitude?: number, longitude?: number) =>
     apiClient.put('/onboarding/location', { city, neighborhood, latitude, longitude }),
+
+  searchLocations: (query: string) =>
+    apiClient.get<LocationSearchResult[]>('/onboarding/location/search', { params: { q: query } }),
 
   saveGender: (gender: 'male' | 'female', seekingGender: ('male' | 'female')[]) =>
     apiClient.put('/onboarding/gender', { gender, seekingGender }),

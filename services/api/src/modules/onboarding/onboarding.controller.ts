@@ -62,6 +62,11 @@ export class OnboardingController {
     return this.onboarding.acknowledgeNotifications(userId, pushOptIn);
   }
 
+  @Get('location/search')
+  searchLocations(@Query('q') query: string) {
+    return this.onboarding.searchLocations(query);
+  }
+
   @Put('location')
   saveLocation(@CurrentUser() userId: string, @Body() dto: LocationDto) {
     return this.onboarding.saveLocation(userId, dto);
