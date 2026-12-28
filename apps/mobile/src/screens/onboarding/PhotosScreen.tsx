@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import * as ImagePicker from 'expo-image-picker';
+import { interpolate, localizeNumber } from '@app/i18n';
 import { Screen } from '../../components/Screen';
 import { Heading, Caption } from '../../components/Text';
 import { Button } from '../../components/Button';
@@ -18,43 +19,54 @@ interface PhotoSlot {
 }
 
 export function PhotosScreen() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const navigation = useNavigation<any>();
   const [slots, setSlots] = useState<(PhotoSlot | null)[]>(Array(SLOT_COUNT).fill(null));
   const [error, setError] = useState<string | null>(null);
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
   const [showTips, setShowTips] = useState(true);
 
-  async function pickAndUpload(index: number) {
+  async function pickAndUpload(tappedIndex: number) {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) return;
+
+    const emptyIndexes = slots
+      .map((slot, i) => (slot ? -1 : i))
+      .filter((i) => i >= 0 && i >= tappedIndex)
+      .concat(slots.map((slot, i) => (slot ? -1 : i)).filter((i) => i >= 0 && i < tappedIndex));
+    if (emptyIndexes.length === 0) return;
 
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       quality: 0.8,
+      allowsMultipleSelection: true,
+      selectionLimit: emptyIndexes.length,
     });
-    if (result.canceled || !result.assets[0]) return;
+    if (result.canceled || result.assets.length === 0) return;
 
-    const asset = result.assets[0];
     setError(null);
-    setUploadingIndex(index);
-    try {
-      const file = {
-        uri: asset.uri,
-        name: asset.fileName ?? `photo-${index}.jpg`,
-        type: asset.mimeType ?? 'image/jpeg',
-      };
-      const { data } = await onboardingApi.uploadPhoto(file, index);
-      setSlots((prev) => {
-        const next = [...prev];
-        next[index] = { id: data.id, uri: asset.uri };
-        return next;
-      });
-    } catch (e: any) {
-      setError(e?.response?.data?.message ?? t.common.somethingWentWrong);
-    } finally {
-      setUploadingIndex(null);
+    for (let i = 0; i < result.assets.length && i < emptyIndexes.length; i++) {
+      const asset = result.assets[i];
+      const index = emptyIndexes[i];
+      setUploadingIndex(index);
+      try {
+        const file = {
+          uri: asset.uri,
+          name: asset.fileName ?? `photo-${index}.jpg`,
+          type: asset.mimeType ?? 'image/jpeg',
+        };
+        const { data } = await onboardingApi.uploadPhoto(file, index);
+        setSlots((prev) => {
+          const next = [...prev];
+          next[index] = { id: data.id, uri: asset.uri };
+          return next;
+        });
+      } catch (e: any) {
+        setError(e?.response?.data?.message ?? t.common.somethingWentWrong);
+        break;
+      }
     }
+    setUploadingIndex(null);
   }
 
   const filledCount = slots.filter(Boolean).length;
@@ -67,9 +79,15 @@ export function PhotosScreen() {
     <Screen
       progress={progressFor('photos')}
       onBack={() => navigation.goBack()}
-      footer={<Button label={t.common.continue} onPress={handleContinue} disabled={filledCount === 0} />}
+      footer={<Button label={t.common.continue} onPress={handleContinue} disabled={filledCount < SLOT_COUNT} />}
     >
       <Heading style={styles.title}>{t.onboarding.photos.title}</Heading>
+      <Caption>
+        {interpolate(t.onboarding.photos.counter, {
+          count: localizeNumber(filledCount, locale),
+          total: localizeNumber(SLOT_COUNT, locale),
+        })}
+      </Caption>
 
       {showTips && (
         <View style={styles.tipBanner}>

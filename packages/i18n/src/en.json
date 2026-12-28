@@ -189,6 +189,7 @@
       "tipTitle": "Add one clear photo of your face",
       "tipBody": "Your photo needs good lighting and just you in frame. It's how we confirm your age and why your matches trust your profile.",
       "gotIt": "Got it",
+      "counter": "{{count}}/{{total}} photos added",
       "noFaceError": "No face was detected in this photo, so it can't be used as your primary photo.",
       "chooseFromLibrary": "Choose from library",
       "takePhoto": "Take a photo",
