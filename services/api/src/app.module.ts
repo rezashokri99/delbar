@@ -8,6 +8,9 @@ import { PrismaModule } from './prisma/prisma.module';
 import { RedisModule } from './redis/redis.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { OnboardingModule } from './modules/onboarding/onboarding.module';
+import { DiscoveryModule } from './modules/discovery/discovery.module';
+import { DuoModule } from './modules/duo/duo.module';
+import { MusicModule } from './modules/music/music.module';
 
 @Module({
   imports: [
@@ -18,6 +21,9 @@ import { OnboardingModule } from './modules/onboarding/onboarding.module';
     BillingModule,
     AuthModule,
     OnboardingModule,
+    MusicModule,
+    DuoModule,
+    DiscoveryModule,
   ],
   controllers: [AppController],
   providers: [AppService],

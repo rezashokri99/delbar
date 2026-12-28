@@ -74,6 +74,26 @@ enum VerificationStatus {
   rejected
 }
 
+enum SwipeAction {
+  pass
+  like
+  superlike
+}
+
+enum DuoStatus {
+  pending // invite created, waiting for a friend to join
+  active  // both members joined, can appear in Double Date discovery
+}
+
+enum ReportReason {
+  fake_profile
+  inappropriate_photos
+  harassment
+  underage
+  spam
+  other
+}
+
 model User {
   id          String     @id @default(uuid())
   phone       String?    @unique
@@ -84,10 +104,24 @@ model User {
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
   lastLoginAt DateTime?
+  // Bumped on any discovery/swipe API call; drives the "فعال" (active)
+  // badge on cards the same way Ginger shows it. Not a precise presence
+  // system (no websocket heartbeat) — a 15-minute-fresh timestamp is
+  // enough for this purpose and costs nothing extra to maintain.
+  lastActiveAt DateTime?
 
-  profile             Profile?
-  onboardingProgress  OnboardingProgress?
+  profile              Profile?
+  onboardingProgress   OnboardingProgress?
   verificationAttempts VerificationAttempt[]
+  discoveryPreference  DiscoveryPreference?
+  duo                  Duo?
+
+  swipesMade    Swipe[] @relation("SwipeActor")
+  swipesReceived Swipe[] @relation("SwipeTarget")
+  blocksMade    Block[] @relation("BlockBlocker")
+  blocksReceived Block[] @relation("BlockBlocked")
+  reportsMade   Report[] @relation("ReportReporter")
+  reportsReceived Report[] @relation("ReportTarget")
 
   @@map("users")
 }
@@ -153,6 +187,14 @@ model Profile {
   // photo to everyone until a mutual match, for users for whom being
   // identifiably on a dating app carries real risk.
   discreetMode Boolean @default(false)
+
+  // Music mode anthem (Ginger-style "my song"). Kept as a single JSON blob
+  // rather than a separate table since it's always exactly one track and
+  // never queried on its own — only ever read/written alongside the rest
+  // of the profile. Shape: { id, title, artist, artworkUrl, provider }.
+  // `provider` is always the current SONG_SEARCH_PROVIDER's name, same
+  // swappable-vendor spirit as OTP/billing/storage.
+  anthemTrack Json?
 
   photos      Photo[]
   prompts     Prompt[]
@@ -223,4 +265,106 @@ model VerificationAttempt {
   createdAt  DateTime            @default(now())
 
   @@map("verification_attempts")
+}
+
+/// One row per swipe decision. The unique constraint is what makes "don't
+/// show me already-swiped people" and "mutual like -> match" both cheap
+/// single-query checks.
+model Swipe {
+  id        String      @id @default(uuid())
+  actorId   String
+  actor     User        @relation("SwipeActor", fields: [actorId], references: [id], onDelete: Cascade)
+  targetId  String
+  target    User        @relation("SwipeTarget", fields: [targetId], references: [id], onDelete: Cascade)
+  action    SwipeAction
+  createdAt DateTime    @default(now())
+
+  @@unique([actorId, targetId])
+  @@index([targetId])
+  @@map("swipes")
+}
+
+/// Created the moment two users like each other. userAId/userBId are
+/// always stored with userAId < userBId (enforced in DiscoveryService, not
+/// the DB) so the unique constraint catches a mutual match regardless of
+/// who swiped last.
+model Match {
+  id          String    @id @default(uuid())
+  userAId     String
+  userBId     String
+  createdAt   DateTime  @default(now())
+  unmatchedAt DateTime?
+
+  @@unique([userAId, userBId])
+  @@map("matches")
+}
+
+/// Double Date pairing: two friends team up behind one invite code and
+/// are then discovered together as a single card. Deliberately minimal
+/// for v1 — either member can swipe on behalf of the duo; there's no
+/// separate per-member consent step before a duo-to-duo match forms.
+model Duo {
+  id         String    @id @default(uuid())
+  inviteCode String    @unique
+  memberAId  String    @unique
+  memberA    User      @relation(fields: [memberAId], references: [id], onDelete: Cascade)
+  memberBId  String?   @unique
+  status     DuoStatus @default(pending)
+  createdAt  DateTime  @default(now())
+
+  @@map("duos")
+}
+
+/// Mirrors Swipe but for duo-vs-duo decisions in Double Date mode.
+model DuoSwipe {
+  id             String      @id @default(uuid())
+  actingDuoId    String
+  targetDuoId    String
+  action         SwipeAction
+  createdAt      DateTime    @default(now())
+
+  @@unique([actingDuoId, targetDuoId])
+  @@map("duo_swipes")
+}
+
+model Block {
+  id        String   @id @default(uuid())
+  blockerId String
+  blocker   User     @relation("BlockBlocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blockedId String
+  blocked   User     @relation("BlockBlocked", fields: [blockedId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([blockerId, blockedId])
+  @@map("blocks")
+}
+
+model Report {
+  id        String       @id @default(uuid())
+  reporterId String
+  reporter  User         @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  targetId  String
+  target    User         @relation("ReportTarget", fields: [targetId], references: [id], onDelete: Cascade)
+  reason    ReportReason
+  details   String?
+  createdAt DateTime     @default(now())
+
+  @@map("reports")
+}
+
+/// The "جستجوی خودت را محدود کن" filters screen. One row per user,
+/// created lazily with defaults on first read rather than at signup.
+model DiscoveryPreference {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  distanceKm     Int      @default(15)
+  ageMin         Int      @default(18)
+  ageMax         Int      @default(40)
+  expandIfFew    Boolean  @default(true) // "show other side too if few results" for both age and interests
+  interestFilters String[] @default([])
+  verifiedOnly   Boolean  @default(false)
+  updatedAt      DateTime @updatedAt
+
+  @@map("discovery_preferences")
 }

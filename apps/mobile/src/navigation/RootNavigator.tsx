@@ -6,7 +6,7 @@ import { useAuthStore } from '../store/authStore';
 import { onboardingApi } from '../api/onboarding';
 import { AuthStack } from './AuthStack';
 import { OnboardingStack } from './OnboardingStack';
-import { HomeScreen } from '../screens/HomeScreen';
+import { MainTabs } from './MainTabs';
 import { STEP_TO_ROUTE, type OnboardingRouteName } from './onboardingRoutes';
 import type { OnboardingStep } from '@app/shared-types';
 import { colors } from '../theme/tokens';
@@ -68,7 +68,7 @@ export function RootNavigator() {
         {!token ? (
           <RootStack.Screen name="Auth" component={AuthStack} />
         ) : resolvedOnboardingRoute === 'Home' ? (
-          <RootStack.Screen name="Home" component={HomeScreen} />
+          <RootStack.Screen name="Home" component={MainTabs} />
         ) : (
           <RootStack.Screen name="Onboarding">
             {() => <OnboardingStack initialRouteName={resolvedOnboardingRoute as OnboardingRouteName} />}

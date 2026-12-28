@@ -17,3 +17,11 @@ apiClient.interceptors.request.use((config) => {
   }
   return config;
 });
+
+/** Photo/audio URLs come back from the API as storage-relative paths
+ * (e.g. "/uploads/xyz.jpg") — resolve them against the API host so
+ * <Image> actually has somewhere to fetch from. */
+export function resolveMediaUrl(url: string): string {
+  if (/^https?:\/\//.test(url)) return url;
+  return `${API_BASE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+}

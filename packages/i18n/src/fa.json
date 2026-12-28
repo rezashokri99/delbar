@@ -11,7 +11,9 @@
     "confirm": "تأیید",
     "notNow": "فعلاً نه",
     "retry": "تلاش دوباره",
-    "somethingWentWrong": "یه مشکلی پیش اومد. دوباره امتحان کن."
+    "somethingWentWrong": "یه مشکلی پیش اومد. دوباره امتحان کن.",
+    "comingSoon": "به‌زودی",
+    "logout": "خروج از حساب"
   },
   "languageToggle": "English",
   "auth": {
@@ -243,6 +245,106 @@
       "continue": "ادامه",
       "rejectedTitle": "سلفی با عکس پروفایلت مطابقت نداشت",
       "rejectedBody": "مطمئن شو نور کافی هست و صورتت واضح توی قابه، بعد دوباره امتحان کن."
+    }
+  },
+  "nav": {
+    "swipe": "سوایپ",
+    "likes": "لایک‌ها",
+    "explore": "کاوش",
+    "chat": "چت",
+    "profile": "پروفایل"
+  },
+  "discovery": {
+    "modes": {
+      "for_you": "For You",
+      "double_date": "Double Date",
+      "astrology": "Astrology",
+      "music": "Music"
+    },
+    "activeNow": "فعال",
+    "distanceAway": "{{km}} کیلومتر فاصله",
+    "emptyFeedTitle": "فعلاً کسی جدیدی نیست",
+    "emptyFeedBody": "فیلترهات رو گسترده‌تر کن یا بعداً دوباره سر بزن.",
+    "loadError": "نشد پروفایل‌ها رو بیاریم",
+    "message": "پیام",
+    "report": "گزارش",
+    "block": "مسدود کردن",
+    "share": "اشتراک‌گذاری",
+    "reportConfirmTitle": "این پروفایل رو گزارش می‌کنی؟",
+    "blockConfirmTitle": "این شخص رو مسدود می‌کنی؟",
+    "blockConfirmBody": "دیگه پروفایل همدیگه رو نمی‌بینید.",
+    "reportReasons": {
+      "fake_profile": "پروفایل جعلی",
+      "inappropriate_photos": "عکس‌های نامناسب",
+      "harassment": "آزار و اذیت",
+      "underage": "زیر سن قانونی",
+      "spam": "اسپم",
+      "other": "دلیل دیگه"
+    },
+    "matchTitle": "یه مچ جدید!",
+    "matchBody": "تو و {{name}} همدیگه رو لایک کردید.",
+    "keepSwiping": "ادامه سوایپ",
+    "sendMessage": "ارسال پیام",
+    "filters": {
+      "title": "جستجوی خودت را محدود کن",
+      "basic": "فیلترهای پایه",
+      "advanced": "فیلترهای پیشرفته",
+      "advancedLocked": "ویژه‌ی اشتراک پریمیوم",
+      "distance": "فاصله",
+      "distanceUnit": "{{km}} کیلومتر",
+      "ageRange": "سن‌شون چقدره؟",
+      "ageRangeValue": "{{min}} تا {{max}}",
+      "expandIfFew": "اگر گزینه کم بود، افراد دیگه رو هم نشون بده",
+      "interestsTitle": "آیا علاقه‌مندی مشترک دارید؟",
+      "interestsHint": "سعی می‌کنیم افرادی رو نشون بدیم که حداقل یکی از علاقه‌مندی‌های انتخابی تو رو داشته باشن.",
+      "verifiedOnly": "فقط پروفایل‌های تأییدشده",
+      "save": "ذخیره فیلترها",
+      "reset": "بازنشانی"
+    },
+    "profileDetail": {
+      "aboutMe": "درباره من",
+      "heightValue": "{{cm}} سانتی‌متر"
+    },
+    "music": {
+      "modalTitle": "حالت موزیک",
+      "modalBody": "حالت موزیک بهت نشون می‌ده که تو و آدم‌های جدید از نظر سلیقه‌ی موزیکی چقدر به هم می‌خورید.",
+      "continueCta": "ادامه",
+      "later": "بعداً",
+      "myAnthem": "آهنگ من",
+      "addSong": "اضافه کردن آهنگ",
+      "searchPlaceholder": "جستجوی آهنگ",
+      "removeSong": "حذف آهنگ",
+      "noAnthemYet": "هنوز آهنگی اضافه نکردی",
+      "pickSong": "ورود به حالت موزیک",
+      "noResults": "آهنگی پیدا نشد"
+    },
+    "astrology": {
+      "compatibility": "سازگاری‌تون",
+      "editSign": "ویرایش",
+      "modalTitle": "سازگاری فلکی",
+      "close": "بستن"
+    },
+    "duo": {
+      "title": "Double Date",
+      "createInvite": "ساخت کد دعوت",
+      "joinInvite": "عضویت با کد دعوت",
+      "inviteCodeLabel": "کد دعوت",
+      "inviteCodePlaceholder": "مثلاً ABC123",
+      "join": "عضویت",
+      "waitingForFriend": "منتظر پیوستن دوستت...",
+      "shareCode": "این کد رو با دوستت به اشتراک بذار:",
+      "joined": "دوئوی شما فعال شد!",
+      "leave": "خروج از دوئو",
+      "leaveConfirmTitle": "از دوئو خارج می‌شی؟",
+      "needDuoTitle": "برای Double Date به یک هم‌تیمی نیاز داری",
+      "needDuoBody": "یکی از دوستات رو دعوت کن تا با هم توی دیسکاوری دیده بشید."
+    },
+    "actions": {
+      "rewind": "برگشت",
+      "pass": "رد کردن",
+      "superlike": "سوپرلایک",
+      "like": "لایک",
+      "directMessage": "ارسال مستقیم"
     }
   }
 }

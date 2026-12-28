@@ -11,7 +11,9 @@
     "confirm": "Confirm",
     "notNow": "Not now",
     "retry": "Try again",
-    "somethingWentWrong": "Something went wrong. Try again."
+    "somethingWentWrong": "Something went wrong. Try again.",
+    "comingSoon": "Coming soon",
+    "logout": "Log out"
   },
   "languageToggle": "فارسی",
   "auth": {
@@ -243,6 +245,106 @@
       "continue": "Continue",
       "rejectedTitle": "Your selfie didn't match your profile photo",
       "rejectedBody": "Make sure you have good lighting and your face is clearly in frame, then try again."
+    }
+  },
+  "nav": {
+    "swipe": "Swipe",
+    "likes": "Likes",
+    "explore": "Explore",
+    "chat": "Chat",
+    "profile": "Profile"
+  },
+  "discovery": {
+    "modes": {
+      "for_you": "For You",
+      "double_date": "Double Date",
+      "astrology": "Astrology",
+      "music": "Music"
+    },
+    "activeNow": "Active now",
+    "distanceAway": "{{km}} km away",
+    "emptyFeedTitle": "No one new right now",
+    "emptyFeedBody": "Try widening your filters, or check back later.",
+    "loadError": "Couldn't load profiles",
+    "message": "Message",
+    "report": "Report",
+    "block": "Block",
+    "share": "Share",
+    "reportConfirmTitle": "Report this profile?",
+    "blockConfirmTitle": "Block this person?",
+    "blockConfirmBody": "You won't see each other's profiles anymore.",
+    "reportReasons": {
+      "fake_profile": "Fake profile",
+      "inappropriate_photos": "Inappropriate photos",
+      "harassment": "Harassment",
+      "underage": "Underage",
+      "spam": "Spam",
+      "other": "Something else"
+    },
+    "matchTitle": "It's a match!",
+    "matchBody": "You and {{name}} liked each other.",
+    "keepSwiping": "Keep swiping",
+    "sendMessage": "Send a message",
+    "filters": {
+      "title": "Refine your search",
+      "basic": "Basic filters",
+      "advanced": "Advanced filters",
+      "advancedLocked": "Premium only",
+      "distance": "Distance",
+      "distanceUnit": "{{km}} km",
+      "ageRange": "Age range?",
+      "ageRangeValue": "{{min}} to {{max}}",
+      "expandIfFew": "Show others too if few results match",
+      "interestsTitle": "Share a common interest?",
+      "interestsHint": "We try to show people who share at least one of your selected interests.",
+      "verifiedOnly": "Verified profiles only",
+      "save": "Save filters",
+      "reset": "Reset"
+    },
+    "profileDetail": {
+      "aboutMe": "About me",
+      "heightValue": "{{cm}} cm"
+    },
+    "music": {
+      "modalTitle": "Music Mode",
+      "modalBody": "Music Mode shows how your music taste matches up with new people.",
+      "continueCta": "Continue",
+      "later": "Later",
+      "myAnthem": "My song",
+      "addSong": "Add a song",
+      "searchPlaceholder": "Search for a song",
+      "removeSong": "Remove song",
+      "noAnthemYet": "You haven't added a song yet",
+      "pickSong": "Enter Music Mode",
+      "noResults": "No songs found"
+    },
+    "astrology": {
+      "compatibility": "Your compatibility",
+      "editSign": "Edit",
+      "modalTitle": "Astrology compatibility",
+      "close": "Close"
+    },
+    "duo": {
+      "title": "Double Date",
+      "createInvite": "Create invite code",
+      "joinInvite": "Join with an invite code",
+      "inviteCodeLabel": "Invite code",
+      "inviteCodePlaceholder": "e.g. ABC123",
+      "join": "Join",
+      "waitingForFriend": "Waiting for your friend to join...",
+      "shareCode": "Share this code with your friend:",
+      "joined": "Your duo is active!",
+      "leave": "Leave duo",
+      "leaveConfirmTitle": "Leave this duo?",
+      "needDuoTitle": "Double Date needs a teammate",
+      "needDuoBody": "Invite a friend so you can be discovered together."
+    },
+    "actions": {
+      "rewind": "Rewind",
+      "pass": "Pass",
+      "superlike": "Super like",
+      "like": "Like",
+      "directMessage": "Send directly"
     }
   }
 }
