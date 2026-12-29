@@ -7,12 +7,14 @@ export interface SongSearchResult {
 
 /**
  * Swappable the same way OTP/billing/storage/liveness are.
- * `DeezerSongSearchProvider` calls Deezer's public search API — no key,
- * account, or subscription needed. (Spotify's Web API was tried first,
- * but as of late 2024 it requires the app owner to have an active
- * Premium subscription just to call Search, so it was dropped.) Falls
- * back to `StubSongSearchProvider`'s small curated catalog only if the
- * network/API call itself fails.
+ * `ItunesSongSearchProvider` calls Apple's public iTunes Search API —
+ * no key, account, or subscription needed. Spotify's Web API requires
+ * the app owner to have an active Premium subscription just to call
+ * Search; Deezer's API is unreachable from this server's hosting
+ * provider (geo/sanctions-blocked, confirmed by direct test) — iTunes
+ * was the first of the three that actually works from where this
+ * backend runs. Falls back to `StubSongSearchProvider`'s small curated
+ * catalog only if the network/API call itself fails.
  */
 export interface SongSearchProvider {
   readonly name: string;
