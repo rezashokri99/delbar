@@ -7,10 +7,12 @@ export interface SongSearchResult {
 
 /**
  * Swappable the same way OTP/billing/storage/liveness are.
- * `SpotifySongSearchProvider` calls Spotify's real Web API (Client
- * Credentials flow — free, no Premium/paid plan needed) when
- * `SPOTIFY_CLIENT_ID`/`SPOTIFY_CLIENT_SECRET` are configured, and falls
- * back to `StubSongSearchProvider`'s small curated catalog otherwise.
+ * `DeezerSongSearchProvider` calls Deezer's public search API — no key,
+ * account, or subscription needed. (Spotify's Web API was tried first,
+ * but as of late 2024 it requires the app owner to have an active
+ * Premium subscription just to call Search, so it was dropped.) Falls
+ * back to `StubSongSearchProvider`'s small curated catalog only if the
+ * network/API call itself fails.
  */
 export interface SongSearchProvider {
   readonly name: string;
