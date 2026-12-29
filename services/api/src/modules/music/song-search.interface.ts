@@ -6,12 +6,11 @@ export interface SongSearchResult {
 }
 
 /**
- * Swappable the same way OTP/billing/storage/liveness are. The real
- * integration would call Spotify's Web API search endpoint (needs a
- * client id/secret — no Spotify Developer account configured yet, same
- * situation as Kavenegar for SMS). Until then StubSongSearchProvider
- * serves a small curated catalog so the Music mode is fully usable, just
- * not backed by the real Spotify catalog.
+ * Swappable the same way OTP/billing/storage/liveness are.
+ * `SpotifySongSearchProvider` calls Spotify's real Web API (Client
+ * Credentials flow — free, no Premium/paid plan needed) when
+ * `SPOTIFY_CLIENT_ID`/`SPOTIFY_CLIENT_SECRET` are configured, and falls
+ * back to `StubSongSearchProvider`'s small curated catalog otherwise.
  */
 export interface SongSearchProvider {
   readonly name: string;
