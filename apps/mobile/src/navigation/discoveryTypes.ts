@@ -6,6 +6,7 @@ import type { DiscoveryMode } from '@app/shared-types';
 export type DiscoveryStackParamList = {
   SwipeHome: undefined;
   LikesHome: undefined;
+  ExploreHome: undefined;
   ProfileDetail: { userId: string; mode?: DiscoveryMode };
   Filters: undefined;
   MusicPicker: undefined;

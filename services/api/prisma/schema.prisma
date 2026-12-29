@@ -110,6 +110,13 @@ model User {
   // enough for this purpose and costs nothing extra to maintain.
   lastActiveAt DateTime?
 
+  // "Roses" (Standouts mode) — a free, rate-limited superlike. One free
+  // rose, refilling a week after the last one was spent. Buying more is
+  // not wired to real billing yet, same as the rest of this app's
+  // payment surfaces — see BillingModule.
+  freeRosesRemaining Int       @default(1)
+  nextFreeRoseAt     DateTime?
+
   profile              Profile?
   onboardingProgress   OnboardingProgress?
   verificationAttempts VerificationAttempt[]

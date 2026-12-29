@@ -22,6 +22,20 @@ export const discoveryApi = {
 
   getLikes: () => apiClient.get<FeedCard[]>('/discovery/likes'),
 
+  getStandouts: () => apiClient.get<FeedCard[]>('/discovery/standouts'),
+
+  getRoseBalance: () =>
+    apiClient.get<{ remaining: number; nextFreeRoseAt: string | null }>('/discovery/roses/balance'),
+
+  sendRose: (targetUserId: string) =>
+    apiClient.post<{
+      sent: boolean;
+      matched: boolean;
+      matchId?: string;
+      remaining: number;
+      nextFreeRoseAt: string | null;
+    }>('/discovery/roses/send', { targetUserId }),
+
   getFilters: () => apiClient.get<DiscoveryFilters>('/discovery/filters'),
 
   updateFilters: (patch: Partial<DiscoveryFilters>) =>

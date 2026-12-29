@@ -345,6 +345,18 @@
       "superlike": "Super like",
       "like": "Like",
       "directMessage": "Send directly"
+    },
+    "standouts": {
+      "title": "Explore",
+      "rosesRemaining": "{{count}} roses",
+      "sendRose": "Send a rose",
+      "skip": "Skip",
+      "emptyTitle": "No standouts right now",
+      "emptyBody": "Check back later.",
+      "outOfRosesTitle": "You're out of roses",
+      "outOfRosesBody": "Your next free rose is ready in {{days}} days.",
+      "buyRoses": "Buy roses",
+      "comingSoonNote": "Buying roses isn't available yet"
     }
   }
 }

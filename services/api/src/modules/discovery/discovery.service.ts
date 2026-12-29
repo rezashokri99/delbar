@@ -28,6 +28,8 @@ import { ReportDto } from './dto/report.dto';
 const ACTIVE_WINDOW_MINUTES = 15;
 const MIN_RESULTS_BEFORE_EXPANDING = 5;
 const MAX_FEED_SIZE = 30;
+const MAX_STANDOUTS = 12;
+const ROSE_REFILL_DAYS = 7;
 const CANDIDATE_FETCH_SIZE = 200;
 
 type ProfileWithRelations = Profile & { photos: Photo[]; prompts: Prompt[]; user: User };
@@ -516,6 +518,73 @@ export class DiscoveryService {
   }
 
   // ---- music ---------------------------------------------------------------
+
+  // ---- standouts / roses -----------------------------------------------
+
+  async getStandouts(userId: string): Promise<FeedCard[]> {
+    const viewer = await this.prisma.profile.findUnique({ where: { userId } });
+    if (!viewer) throw new NotFoundException('Complete onboarding before using discovery');
+
+    const excludeIds = await this.getExcludedUserIds(userId);
+    const candidates = await this.prisma.profile.findMany({
+      where: {
+        userId: { notIn: Array.from(excludeIds) },
+        user: { status: 'active' as const },
+        OR: [{ seekingGender: { isEmpty: true } }, ...(viewer.gender ? [{ seekingGender: { has: viewer.gender } }] : [])],
+      },
+      include: {
+        photos: { where: { moderationStatus: { not: 'rejected' } }, orderBy: { position: 'asc' } },
+        prompts: { orderBy: { position: 'asc' }, take: 3 },
+        user: true,
+      },
+      take: CANDIDATE_FETCH_SIZE,
+      orderBy: { updatedAt: 'desc' },
+    });
+
+    const pool = this.applyOrientationAndMusicGate(candidates, viewer, 'for_you');
+    // "Standout" here is a simple, honest proxy — recently active and
+    // verified profiles first — rather than a fabricated engagement
+    // score the way some competitors do (see docs/research).
+    const cards = pool
+      .map((candidate) => this.buildCard(candidate, null, viewer))
+      .sort((a, b) => Number(b.isActive) - Number(a.isActive) || Number(b.isVerified) - Number(a.isVerified));
+    return cards.slice(0, MAX_STANDOUTS);
+  }
+
+  async getRoseBalance(userId: string): Promise<{ remaining: number; nextFreeRoseAt: Date | null }> {
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!user) throw new NotFoundException('User not found');
+
+    if (user.freeRosesRemaining <= 0 && user.nextFreeRoseAt && user.nextFreeRoseAt <= new Date()) {
+      const refreshed = await this.prisma.user.update({
+        where: { id: userId },
+        data: { freeRosesRemaining: 1, nextFreeRoseAt: null },
+      });
+      return { remaining: refreshed.freeRosesRemaining, nextFreeRoseAt: null };
+    }
+    return { remaining: user.freeRosesRemaining, nextFreeRoseAt: user.nextFreeRoseAt };
+  }
+
+  async sendRose(
+    userId: string,
+    targetUserId: string,
+  ): Promise<{ sent: boolean; matched: boolean; matchId?: string; remaining: number; nextFreeRoseAt: Date | null }> {
+    const balance = await this.getRoseBalance(userId);
+    if (balance.remaining <= 0) {
+      return { sent: false, matched: false, remaining: 0, nextFreeRoseAt: balance.nextFreeRoseAt };
+    }
+
+    const remaining = balance.remaining - 1;
+    const nextFreeRoseAt =
+      remaining === 0 ? new Date(Date.now() + ROSE_REFILL_DAYS * 24 * 60 * 60 * 1000) : null;
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { freeRosesRemaining: remaining, nextFreeRoseAt },
+    });
+
+    const result = await this.swipe(userId, { targetUserId, action: 'superlike' } as SwipeDto);
+    return { sent: true, matched: result.matched, matchId: result.matchId, remaining, nextFreeRoseAt };
+  }
 
   async searchMusic(query: string) {
     return this.songSearch.search(query ?? '');

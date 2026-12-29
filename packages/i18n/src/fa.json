@@ -345,6 +345,18 @@
       "superlike": "سوپرلایک",
       "like": "لایک",
       "directMessage": "ارسال مستقیم"
+    },
+    "standouts": {
+      "title": "کاوش",
+      "rosesRemaining": "{{count}} گل رز",
+      "sendRose": "گل رز بده",
+      "skip": "رد کردن",
+      "emptyTitle": "فعلاً استندآوتی نیست",
+      "emptyBody": "بعداً دوباره سر بزن.",
+      "outOfRosesTitle": "گل رزهایت تمام شد",
+      "outOfRosesBody": "گل رز رایگان بعدیت تا {{days}} روز دیگه آماده می‌شه.",
+      "buyRoses": "خرید گل رز",
+      "comingSoonNote": "خرید گل رز به‌زودی فعال می‌شه"
     }
   }
 }

@@ -20,13 +20,13 @@ interface ScreenProps {
  * CTA) pinned to the bottom so its position never shifts between steps. */
 export function Screen({ children, progress, onBack, scroll = true, footer }: ScreenProps) {
   const navigation = useNavigation();
-  const { isRtl } = useLocale();
+  const { isRtl, row } = useLocale();
   const insets = useSafeAreaInsets();
   const Content = scroll ? ScrollView : View;
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <View style={styles.header}>
+      <View style={[styles.header, { flexDirection: row }]}>
         {onBack !== undefined ? (
           <Pressable
             onPress={onBack ?? (() => navigation.goBack())}
@@ -65,7 +65,6 @@ export function Screen({ children, progress, onBack, scroll = true, footer }: Sc
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
   header: {
-    flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: spacing.md,
     height: 48,

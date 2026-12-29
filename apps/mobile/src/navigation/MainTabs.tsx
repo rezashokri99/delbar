@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocale } from '../i18n/LocaleContext';
 import { SwipeStack } from './SwipeStack';
 import { LikesStack } from './LikesStack';
-import { ExploreScreen } from '../screens/ExploreScreen';
+import { ExploreStack } from './ExploreStack';
 import { ChatScreen } from '../screens/ChatScreen';
 import { MyProfileScreen } from '../screens/MyProfileScreen';
 import { colors } from '../theme/tokens';
@@ -42,7 +42,7 @@ export function MainTabs() {
     >
       <Tab.Screen name="SwipeTab" component={SwipeStack} options={{ title: t.nav.swipe }} />
       <Tab.Screen name="LikesTab" component={LikesStack} options={{ title: t.nav.likes }} />
-      <Tab.Screen name="ExploreTab" component={ExploreScreen} options={{ title: t.nav.explore }} />
+      <Tab.Screen name="ExploreTab" component={ExploreStack} options={{ title: t.nav.explore }} />
       <Tab.Screen name="ChatTab" component={ChatScreen} options={{ title: t.nav.chat }} />
       <Tab.Screen name="ProfileTab" component={MyProfileScreen} options={{ title: t.nav.profile }} />
     </Tab.Navigator>

@@ -8,6 +8,7 @@ import { UpdateFiltersDto } from './dto/update-filters.dto';
 import { ReportDto } from './dto/report.dto';
 import { BlockDto } from './dto/block.dto';
 import { SaveAnthemDto } from './dto/save-anthem.dto';
+import { SendRoseDto } from './dto/send-rose.dto';
 
 @UseGuards(JwtAuthGuard)
 @Controller('discovery')
@@ -37,6 +38,21 @@ export class DiscoveryController {
   @Get('likes')
   getLikes(@CurrentUser() userId: string) {
     return this.discovery.getLikesReceived(userId);
+  }
+
+  @Get('standouts')
+  getStandouts(@CurrentUser() userId: string) {
+    return this.discovery.getStandouts(userId);
+  }
+
+  @Get('roses/balance')
+  getRoseBalance(@CurrentUser() userId: string) {
+    return this.discovery.getRoseBalance(userId);
+  }
+
+  @Post('roses/send')
+  sendRose(@CurrentUser() userId: string, @Body() dto: SendRoseDto) {
+    return this.discovery.sendRose(userId, dto.targetUserId);
   }
 
   @Get('filters')
