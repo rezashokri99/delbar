@@ -254,6 +254,25 @@
     "chat": "چت",
     "profile": "پروفایل"
   },
+  "profileEditor": {
+    "completionTitle": "پروفایلت رو کامل کن",
+    "completionBody": "هرچی بیشتر کامل باشه، بیشتر دیده می‌شی.",
+    "editButton": "ویرایش پروفایل",
+    "title": "ویرایش پروفایل",
+    "photosTitle": "عکس‌ها",
+    "addPhoto": "افزودن عکس",
+    "primaryPhotoLabel": "اصلی",
+    "bioTitle": "بیوگرافی",
+    "bioPlaceholder": "یه معرفی جالب و پرانرژی بنویس",
+    "lifestyleTitle": "درباره‌ی تو",
+    "smokingLabel": "سیگار",
+    "wantsKidsLabel": "بچه‌داری",
+    "languagesLabel": "زبان‌ها",
+    "languagesHint": "زبان‌هایی که صحبت می‌کنی رو اضافه کن",
+    "interestsTitle": "علاقه‌مندی‌ها",
+    "save": "ذخیره تغییرات",
+    "saved": "تغییرات ذخیره شد"
+  },
   "discovery": {
     "modes": {
       "for_you": "For You",

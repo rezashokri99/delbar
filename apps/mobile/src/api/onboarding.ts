@@ -12,6 +12,17 @@ export interface LocationSearchResult {
   longitude: number;
 }
 
+export interface FullProfile {
+  firstName: string | null;
+  bio: string | null;
+  smoking: string | null;
+  wantsKids: string | null;
+  languages: string[];
+  interests: string[];
+  photos: Array<{ id: string; url: string; position: number; isPrimary: boolean }>;
+  completionPercent: number;
+}
+
 export interface LocalFile {
   uri: string;
   name: string;
@@ -27,7 +38,7 @@ function fileToFormValue(file: LocalFile): any {
 
 export const onboardingApi = {
   getProgress: () => apiClient.get<OnboardingProgress & { id: string; userId: string }>('/onboarding/progress'),
-  getProfile: () => apiClient.get('/onboarding/profile'),
+  getProfile: () => apiClient.get<FullProfile>('/onboarding/profile'),
 
   saveName: (firstName: string, lastName?: string) =>
     apiClient.put('/onboarding/name', { firstName, lastName }),
@@ -69,6 +80,14 @@ export const onboardingApi = {
   }) => apiClient.put('/onboarding/job', data),
 
   saveInterests: (interests: string[]) => apiClient.put('/onboarding/interests', { interests }),
+
+  saveLifestyle: (data: { smoking?: string; wantsKids?: string; languages?: string[] }) =>
+    apiClient.put('/onboarding/lifestyle', data),
+
+  saveBio: (bio: string) => apiClient.put('/onboarding/bio', { bio }),
+
+  reorderPhotos: (orderedPhotoIds: string[]) =>
+    apiClient.put('/onboarding/photos/order', { orderedPhotoIds }),
 
   uploadPhoto: (file: LocalFile, position: number) => {
     const form = new FormData();

@@ -26,6 +26,8 @@ import { PartnerValuesDto } from './dto/partner-values.dto';
 import { EducationDto } from './dto/education.dto';
 import { JobDto } from './dto/job.dto';
 import { InterestsDto } from './dto/interests.dto';
+import { LifestyleDto } from './dto/lifestyle.dto';
+import { BioDto } from './dto/bio.dto';
 import { PromptsDto } from './dto/prompts.dto';
 import { VoicePromptDto } from './dto/voice-prompt.dto';
 
@@ -108,6 +110,21 @@ export class OnboardingController {
   @Put('interests')
   saveInterests(@CurrentUser() userId: string, @Body() dto: InterestsDto) {
     return this.onboarding.saveInterests(userId, dto);
+  }
+
+  @Put('lifestyle')
+  saveLifestyle(@CurrentUser() userId: string, @Body() dto: LifestyleDto) {
+    return this.onboarding.saveLifestyle(userId, dto);
+  }
+
+  @Put('bio')
+  saveBio(@CurrentUser() userId: string, @Body() dto: BioDto) {
+    return this.onboarding.saveBio(userId, dto);
+  }
+
+  @Put('photos/order')
+  reorderPhotos(@CurrentUser() userId: string, @Body('orderedPhotoIds') orderedPhotoIds: string[]) {
+    return this.onboarding.reorderPhotos(userId, orderedPhotoIds);
   }
 
   @Post('photos')

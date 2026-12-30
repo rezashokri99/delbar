@@ -81,3 +81,44 @@ export const INTERESTS: LabeledOption<string>[] = [
   { value: 'photography', labelFa: 'عکاسی', labelEn: 'Photography' },
 ];
 export const INTERESTS_REQUIRED_COUNT = 5;
+
+export type SmokingHabit = 'no' | 'sometimes' | 'yes' | 'prefer_not_to_say';
+
+export const SMOKING_HABITS: LabeledOption<SmokingHabit>[] = [
+  { value: 'no', labelFa: 'نه، سیگار نمی‌کشم', labelEn: "No, I don't smoke" },
+  { value: 'sometimes', labelFa: 'گاهی', labelEn: 'Sometimes' },
+  { value: 'yes', labelFa: 'بله', labelEn: 'Yes' },
+  { value: 'prefer_not_to_say', labelFa: 'ترجیح می‌دم نگم', labelEn: 'Prefer not to say' },
+];
+
+export type WantsKids = 'yes' | 'no' | 'not_sure' | 'prefer_not_to_say';
+
+export const WANTS_KIDS_OPTIONS: LabeledOption<WantsKids>[] = [
+  { value: 'yes', labelFa: 'می‌خوام بچه‌دار بشم', labelEn: 'I want kids' },
+  { value: 'no', labelFa: 'نمی‌خوام بچه‌دار بشم', labelEn: "I don't want kids" },
+  { value: 'not_sure', labelFa: 'مطمئن نیستم', labelEn: 'Not sure yet' },
+  { value: 'prefer_not_to_say', labelFa: 'ترجیح می‌دم نگم', labelEn: 'Prefer not to say' },
+];
+
+export const LANGUAGES: LabeledOption<string>[] = [
+  { value: 'en', labelFa: 'انگلیسی', labelEn: 'English' },
+  { value: 'fa', labelFa: 'فارسی', labelEn: 'Persian' },
+  { value: 'ar', labelFa: 'عربی', labelEn: 'Arabic' },
+  { value: 'de', labelFa: 'آلمانی', labelEn: 'German' },
+  { value: 'fr', labelFa: 'فرانسوی', labelEn: 'French' },
+  { value: 'es', labelFa: 'اسپانیایی', labelEn: 'Spanish' },
+  { value: 'it', labelFa: 'ایتالیایی', labelEn: 'Italian' },
+  { value: 'zh', labelFa: 'چینی', labelEn: 'Chinese' },
+  { value: 'ru', labelFa: 'روسی', labelEn: 'Russian' },
+  { value: 'pt', labelFa: 'پرتغالی', labelEn: 'Portuguese' },
+  { value: 'tr', labelFa: 'ترکی', labelEn: 'Turkish' },
+  { value: 'hi', labelFa: 'هندی', labelEn: 'Hindi' },
+  { value: 'ko', labelFa: 'کره‌ای', labelEn: 'Korean' },
+  { value: 'ja', labelFa: 'ژاپنی', labelEn: 'Japanese' },
+  { value: 'nl', labelFa: 'هلندی', labelEn: 'Dutch' },
+  { value: 'sv', labelFa: 'سوئدی', labelEn: 'Swedish' },
+  { value: 'pl', labelFa: 'لهستانی', labelEn: 'Polish' },
+  { value: 'el', labelFa: 'یونانی', labelEn: 'Greek' },
+  { value: 'he', labelFa: 'عبری', labelEn: 'Hebrew' },
+  { value: 'vi', labelFa: 'ویتنامی', labelEn: 'Vietnamese' },
+];

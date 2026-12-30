@@ -45,6 +45,20 @@ enum DegreeLevel {
   prefer_not_to_say
 }
 
+enum SmokingHabit {
+  no
+  sometimes
+  yes
+  prefer_not_to_say
+}
+
+enum WantsKids {
+  yes
+  no
+  not_sure
+  prefer_not_to_say
+}
+
 enum PromptCategory {
   heart_to_heart
   humor
@@ -189,6 +203,14 @@ model Profile {
   beliefs Json? // free-form for now; formalize once /onboarding/beliefs content is captured
 
   interests String[] @default([]) // exactly 5, enforced at the DTO layer
+
+  // Lifestyle / "about me" chips (seen on the competitor's profile cards
+  // and edit screen) — captured for real now that the reference
+  // screenshots exist; previously left out since the content wasn't known.
+  smoking   SmokingHabit?
+  wantsKids WantsKids?
+  languages String[]      @default([])
+  bio       String?
 
   // Our improvement over the competitor: discreet mode blurs the primary
   // photo to everyone until a mutual match, for users for whom being

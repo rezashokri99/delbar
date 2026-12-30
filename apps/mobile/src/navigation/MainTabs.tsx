@@ -6,7 +6,7 @@ import { SwipeStack } from './SwipeStack';
 import { LikesStack } from './LikesStack';
 import { ExploreStack } from './ExploreStack';
 import { ChatScreen } from '../screens/ChatScreen';
-import { MyProfileScreen } from '../screens/MyProfileScreen';
+import { ProfileStack } from './ProfileStack';
 import { colors } from '../theme/tokens';
 
 export type MainTabsParamList = {
@@ -44,7 +44,7 @@ export function MainTabs() {
       <Tab.Screen name="LikesTab" component={LikesStack} options={{ title: t.nav.likes }} />
       <Tab.Screen name="ExploreTab" component={ExploreStack} options={{ title: t.nav.explore }} />
       <Tab.Screen name="ChatTab" component={ChatScreen} options={{ title: t.nav.chat }} />
-      <Tab.Screen name="ProfileTab" component={MyProfileScreen} options={{ title: t.nav.profile }} />
+      <Tab.Screen name="ProfileTab" component={ProfileStack} options={{ title: t.nav.profile }} />
     </Tab.Navigator>
   );
 }

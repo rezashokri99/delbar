@@ -1,25 +1,53 @@
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { interpolate } from '@app/i18n';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocale } from '../i18n/LocaleContext';
 import { useAuthStore } from '../store/authStore';
+import { onboardingApi } from '../api/onboarding';
 import { Button } from '../components/Button';
-import { Body, Title } from '../components/Text';
+import { ProgressBar } from '../components/ProgressBar';
+import { Body, Caption, Title } from '../components/Text';
 import { colors, spacing } from '../theme/tokens';
 
-/** Placeholder for the "edit my own profile" screen — rebuilding the
- * onboarding photo/prompt/anthem editors for post-signup editing is a
- * separate piece of work; for now this tab just offers logout so the
- * account flow stays reachable. */
 export function MyProfileScreen() {
   const { t } = useLocale();
+  const navigation = useNavigation<any>();
   const clearSession = useAuthStore((s) => s.clearSession);
+  const [completionPercent, setCompletionPercent] = useState<number | null>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      onboardingApi
+        .getProfile()
+        .then(({ data }) => setCompletionPercent(data.completionPercent))
+        .catch(() => undefined);
+    }, []),
+  );
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <View style={styles.center}>
-        <Title style={styles.text}>{t.nav.profile}</Title>
-        <Body style={styles.text}>{t.common.comingSoon}</Body>
+    <SafeAreaView style={styles.safe} edges={['top']}>
+      <View style={styles.content}>
+        <Title style={styles.heading}>{t.nav.profile}</Title>
+
+        {completionPercent === null ? (
+          <ActivityIndicator color={colors.pomegranate} />
+        ) : (
+          <View style={styles.completionCard}>
+            <Title style={styles.centerText}>{t.profileEditor.completionTitle}</Title>
+            <Body style={styles.centerText}>{t.profileEditor.completionBody}</Body>
+            <ProgressBar progress={completionPercent / 100} />
+            <Caption style={styles.centerText}>
+              {interpolate('{{percent}}%', { percent: String(completionPercent) })}
+            </Caption>
+            <Button
+              label={t.profileEditor.editButton}
+              onPress={() => navigation.navigate('EditProfile')}
+            />
+          </View>
+        )}
+
         <Button label={t.common.logout} variant="secondary" onPress={() => clearSession()} />
       </View>
     </SafeAreaView>
@@ -28,6 +56,13 @@ export function MyProfileScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.lg },
-  text: { textAlign: 'center' },
+  content: { flex: 1, padding: spacing.lg, gap: spacing.lg },
+  heading: { textAlign: 'center' },
+  centerText: { textAlign: 'center' },
+  completionCard: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: spacing.lg,
+    gap: spacing.sm,
+  },
 });

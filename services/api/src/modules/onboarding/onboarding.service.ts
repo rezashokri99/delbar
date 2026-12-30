@@ -4,6 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { Profile } from '@prisma/client';
 import {
   birthdayToGregorianDate,
   ageFromBirthDate,
@@ -31,6 +32,8 @@ import { JobDto } from './dto/job.dto';
 import { InterestsDto } from './dto/interests.dto';
 import { PromptsDto } from './dto/prompts.dto';
 import { VoicePromptDto } from './dto/voice-prompt.dto';
+import { LifestyleDto } from './dto/lifestyle.dto';
+import { BioDto } from './dto/bio.dto';
 
 const MAX_PHOTOS = 6;
 
@@ -226,6 +229,40 @@ export class OnboardingService {
     });
     await this.markStepComplete(userId, 'interests');
     return profile;
+  }
+
+  // ---- post-onboarding profile editing -----------------------------------
+  // These aren't onboarding "steps" (no markStepComplete) — they're edits a
+  // user makes any time afterward from the profile editor.
+
+  async saveLifestyle(userId: string, dto: LifestyleDto) {
+    return this.upsertProfile(userId, {
+      ...(dto.smoking !== undefined ? { smoking: dto.smoking } : {}),
+      ...(dto.wantsKids !== undefined ? { wantsKids: dto.wantsKids } : {}),
+      ...(dto.languages !== undefined ? { languages: dto.languages } : {}),
+    });
+  }
+
+  async saveBio(userId: string, dto: BioDto) {
+    return this.upsertProfile(userId, { bio: dto.bio });
+  }
+
+  async reorderPhotos(userId: string, orderedPhotoIds: string[]) {
+    const profile = await this.prisma.profile.findUnique({ where: { userId } });
+    if (!profile) throw new BadRequestException('Complete earlier onboarding steps first');
+
+    const owned = await this.prisma.photo.findMany({ where: { profileId: profile.id } });
+    const ownedIds = new Set(owned.map((p) => p.id));
+    if (orderedPhotoIds.length !== owned.length || !orderedPhotoIds.every((id) => ownedIds.has(id))) {
+      throw new BadRequestException('orderedPhotoIds must contain exactly this profile\'s photo ids');
+    }
+
+    await this.prisma.$transaction(
+      orderedPhotoIds.map((id, position) =>
+        this.prisma.photo.update({ where: { id }, data: { position, isPrimary: position === 0 } }),
+      ),
+    );
+    return this.prisma.photo.findMany({ where: { profileId: profile.id }, orderBy: { position: 'asc' } });
   }
 
   // ---- photos -----------------------------------------------------------
@@ -441,6 +478,33 @@ export class OnboardingService {
         voicePrompt: true,
       },
     });
-    return profile;
+    if (!profile) return null;
+    return { ...profile, completionPercent: this.computeCompletionPercent(profile) };
+  }
+
+  private computeCompletionPercent(
+    profile: Profile & { photos: unknown[]; prompts: unknown[]; voicePrompt: unknown },
+  ): number {
+    const checks: boolean[] = [
+      !!profile.firstName,
+      !!profile.birthDate,
+      !!profile.gender,
+      !!profile.city,
+      !!profile.heightCm,
+      !!profile.relationshipGoal,
+      profile.partnerValues.length >= 3,
+      !!(profile.universityName || profile.degreeLevel),
+      !!(profile.workplace || profile.jobTitle),
+      profile.interests.length >= 5,
+      profile.photos.length >= 6,
+      profile.prompts.length >= 1,
+      !!profile.voicePrompt,
+      !!profile.bio,
+      !!profile.smoking,
+      !!profile.wantsKids,
+      profile.languages.length >= 1,
+    ];
+    const done = checks.filter(Boolean).length;
+    return Math.round((done / checks.length) * 100);
   }
 }

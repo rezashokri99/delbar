@@ -254,6 +254,25 @@
     "chat": "Chat",
     "profile": "Profile"
   },
+  "profileEditor": {
+    "completionTitle": "Complete your profile",
+    "completionBody": "The more complete it is, the more you're seen.",
+    "editButton": "Edit profile",
+    "title": "Edit profile",
+    "photosTitle": "Photos",
+    "addPhoto": "Add photo",
+    "primaryPhotoLabel": "Main",
+    "bioTitle": "Bio",
+    "bioPlaceholder": "Write a fun, energetic intro",
+    "lifestyleTitle": "About you",
+    "smokingLabel": "Smoking",
+    "wantsKidsLabel": "Kids",
+    "languagesLabel": "Languages",
+    "languagesHint": "Add the languages you speak",
+    "interestsTitle": "Interests",
+    "save": "Save changes",
+    "saved": "Changes saved"
+  },
   "discovery": {
     "modes": {
       "for_you": "For You",
