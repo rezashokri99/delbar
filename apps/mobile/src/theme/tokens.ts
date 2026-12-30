@@ -14,14 +14,37 @@ export const colors = {
   background: '#FBF6F2',
   surface: '#FFFFFF',
   surfaceHigh: '#F2E9DD',
+  border: '#EADFCF',
   pomegranate: '#B3273A',
   pomegranateDeep: '#7A1526',
   saffron: '#D98B1E',
+  saffronLight: '#F2D9AE',
   textPrimary: '#241A1D',
   textSecondary: '#6B5F58',
   textMuted: '#A89C8F',
   danger: '#C0392B',
   success: '#3C7A54',
+} as const;
+
+/** Soft, warm-tinted shadows (not flat grey) — kept subtle on purpose:
+ * one elevation level for resting cards, one for things that float above
+ * them (modals, the active tab pill), so hierarchy reads at a glance
+ * instead of every surface getting the same generic card shadow. */
+export const shadows = {
+  card: {
+    shadowColor: '#3A2A1F',
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
+  },
+  floating: {
+    shadowColor: '#3A2A1F',
+    shadowOpacity: 0.16,
+    shadowRadius: 20,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 6,
+  },
 } as const;
 
 export const spacing = {
@@ -37,6 +60,7 @@ export const radii = {
   sm: 8,
   md: 16,
   lg: 24,
+  xl: 32,
   pill: 999,
 } as const;
 

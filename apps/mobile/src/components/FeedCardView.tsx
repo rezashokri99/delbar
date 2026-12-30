@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import type { DiscoveryMode, FeedCard } from '@app/shared-types';
 import { resolveMediaUrl } from '../api/client';
 import { useLocale } from '../i18n/LocaleContext';
 import { localizeNumber } from '@app/i18n';
 import { Caption, Title } from './Text';
-import { colors, radii, spacing, type } from './../theme/tokens';
+import { colors, radii, shadows, spacing, type } from './../theme/tokens';
 import { ChipGroup } from './Chip';
 
 interface FeedCardViewProps {
@@ -134,7 +135,7 @@ export function FeedCardView({
             {card.firstName}
             {card.age != null ? `  ${localizeNumber(card.age, locale)}` : ''}
           </Title>
-          {card.isVerified && <View style={styles.verifiedBadge} />}
+          {card.isVerified && <Ionicons name="checkmark-circle" size={20} color={colors.saffron} />}
         </View>
         {card.isActive && (
           <View style={[styles.metaRow, { flexDirection: row }]}>
@@ -187,6 +188,7 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     marginBottom: spacing.xs,
     gap: 2,
+    ...shadows.floating,
   },
   promptStem: { color: colors.textSecondary },
   promptAnswer: { color: colors.textPrimary, fontSize: type.body },
@@ -214,12 +216,6 @@ const styles = StyleSheet.create({
   musicText: { color: colors.textPrimary, fontWeight: '600' },
   nameRow: { alignItems: 'center', gap: spacing.xs, marginTop: spacing.xs },
   name: { color: '#FFFFFF', fontSize: type.title },
-  verifiedBadge: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    backgroundColor: colors.saffron,
-  },
   metaRow: { alignItems: 'center', gap: spacing.xs },
   activeDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.success },
   metaText: { color: 'rgba(255,255,255,0.85)' },
